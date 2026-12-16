@@ -34,13 +34,14 @@
       user-select: none;
     }
 
-    /* 16:9 Stage */
+    /* Presentation Stage (16:9) */
     .deck-wrapper {
       position: relative;
       width: 100vw;
       height: 100vh;
       max-width: 177.78vh;
       max-height: 56.25vw;
+      container-type: size;
       background: var(--navy);
       overflow: hidden;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
@@ -328,36 +329,44 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ==================== SLIDE 1: 45s FULL-SCREEN APP TRAILER ==================== */
+    /* ==================== SLIDE 1: 45s KEYNOTE-GRADE APP TRAILER ==================== */
     .slide-trailer {
-      background: radial-gradient(circle at 15% 15%, #16345c 0%, #071426 58%, #030914 100%);
+      background: radial-gradient(circle at 18% 18%, #163763 0%, #071426 58%, #030914 100%);
       color: var(--white);
       overflow: hidden;
-      justify-content: center;
-      align-items: center;
+    }
+
+    .trailer-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
     }
 
     .trailer-glow {
       position: absolute;
-      width: 680px;
-      height: 680px;
+      width: 65cqh;
+      height: 65cqh;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 212, 148, 0.2) 0%, rgba(124, 92, 255, 0.14) 48%, transparent 72%);
-      filter: blur(48px);
-      animation: floatGlow 9s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(16, 212, 148, 0.24) 0%, rgba(124, 92, 255, 0.16) 48%, transparent 72%);
+      filter: blur(50px);
+      animation: floatGlow 10s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
     @keyframes floatGlow {
-      0% { transform: translate(-25%, -18%) scale(1); }
-      100% { transform: translate(25%, 18%) scale(1.22); }
+      0% { transform: translate(-15%, -10%) scale(1); }
+      100% { transform: translate(55%, 35%) scale(1.22); }
     }
 
     .trailer-topbar {
       position: absolute;
-      top: 18px;
-      left: 28px;
-      right: 28px;
+      top: 2.4cqh;
+      left: 3cqw;
+      right: 3cqw;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -366,11 +375,11 @@
 
     .trailer-pill {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e2e8f0;
-      padding: 6px 14px;
+      padding: 0.9cqh 1.4cqw;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 1.8cqh;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(8px);
@@ -386,10 +395,9 @@
     .trailer-scene {
       position: absolute;
       inset: 0;
-      padding: 64px 48px 54px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.75s ease;
+      transition: opacity 0.65s ease;
     }
 
     .trailer-scene.active {
@@ -397,7 +405,7 @@
     }
 
     .trailer-kicker {
-      font-size: 13px;
+      font-size: 1.9cqh;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -405,165 +413,191 @@
     }
 
     .trailer-h1 {
-      font-size: clamp(28px, 3.6vw, 48px);
+      font-size: 5.8cqh;
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.07;
+      letter-spacing: -0.02em;
     }
 
     .trailer-sub {
-      font-size: clamp(14px, 1.3vw, 18px);
+      font-size: 2.35cqh;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
-    /* Realistic iPhone Mockup */
+    /* Realistic Tall 9:19.5 iPhone Mockup */
     .iphone-mockup {
-      width: 245px;
-      background: #0f172a;
-      border-radius: 38px;
-      padding: 10px;
-      border: 3px solid #334155;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
-      position: relative;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      height: 67cqh;
+      aspect-ratio: 9 / 19.5;
+      background: #0b1322;
+      border-radius: 4.5cqh;
+      padding: 1.1cqh;
+      border: 0.45cqh solid #475569;
+      box-shadow: 0 3cqh 7cqh rgba(0, 0, 0, 0.7), inset 0 0 0 0.25cqh #1e293b;
+      display: flex;
+      flex-direction: column;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
     }
 
     .iphone-screen {
-      background: var(--white);
-      border-radius: 28px;
-      padding: 10px 12px 14px;
+      flex: 1;
+      background: #f8fafc;
+      border-radius: 3.5cqh;
+      padding: 1.1cqh 1.4cqh 1.2cqh;
       color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
+      position: relative;
+    }
+
+    .iphone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.35cqh;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.7cqh;
     }
 
     .iphone-island {
-      width: 72px;
-      height: 18px;
-      background: #0f172a;
+      width: 34%;
+      height: 2.1cqh;
+      background: #0b1322;
       border-radius: 999px;
-      margin: 0 auto 10px;
     }
 
-    /* Realistic Laptop Mockup */
+    .iphone-homebar {
+      width: 38%;
+      height: 0.55cqh;
+      background: #94a3b8;
+      border-radius: 999px;
+      margin: 0.8cqh auto 0;
+      flex-shrink: 0;
+    }
+
+    /* Realistic 16:10 MacBook Pro Laptop Mockup */
     .laptop-mockup {
-      width: 500px;
+      width: 48cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
     }
 
     .laptop-lid {
       width: 100%;
-      background: #0f172a;
-      border-radius: 16px 16px 4px 4px;
-      padding: 10px 10px 12px;
-      border: 2px solid #334155;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      aspect-ratio: 16 / 10;
+      background: #0b1322;
+      border-radius: 2cqh 2cqh 0.6cqh 0.6cqh;
+      padding: 1.2cqh 1.2cqh 1.4cqh;
+      border: 0.35cqh solid #475569;
+      box-shadow: 0 3cqh 7cqh rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .laptop-camera {
-      width: 6px;
-      height: 6px;
+      width: 0.7cqh;
+      height: 0.7cqh;
       border-radius: 50%;
       background: #334155;
-      margin: 0 auto 6px;
+      margin: 0 auto 0.7cqh;
+      flex-shrink: 0;
     }
 
     .laptop-screen {
+      flex: 1;
+      min-height: 0;
       background: #f8fafc;
-      border-radius: 8px;
+      border-radius: 0.9cqh;
       overflow: hidden;
       color: #0f172a;
-      padding: 12px;
+      display: flex;
+      flex-direction: column;
     }
 
     .laptop-base {
       width: 112%;
-      height: 14px;
-      background: linear-gradient(180deg, #94a3b8 0%, #475569 100%);
-      border-radius: 0 0 12px 12px;
-      position: relative;
+      height: 1.9cqh;
+      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 65%, #334155 100%);
+      border-radius: 0.2cqh 0.2cqh 1.6cqh 1.6cqh;
+      box-shadow: 0 1.2cqh 2.5cqh rgba(0, 0, 0, 0.55);
     }
 
     .laptop-notch {
-      width: 70px;
-      height: 5px;
-      background: #334155;
-      border-radius: 0 0 6px 6px;
+      width: 15%;
+      height: 0.65cqh;
+      background: #475569;
+      border-radius: 0 0 0.7cqh 0.7cqh;
       margin: 0 auto;
     }
 
-    /* Edge-to-Edge Positioning Animations */
-    .from-left { transform: translateX(-90px); opacity: 0; }
-    .from-right { transform: translateX(90px); opacity: 0; }
-    .from-bottom { transform: translateY(80px); opacity: 0; }
-    .from-top { transform: translateY(-60px); opacity: 0; }
+    /* Dramatic Bottom-to-Top & Directional Entrances */
+    .rise-up { transform: translateY(72cqh); opacity: 0; }
+    .rise-up-delay1 { transform: translateY(82cqh); opacity: 0; transition-delay: 0.18s; }
+    .rise-up-delay2 { transform: translateY(92cqh); opacity: 0; transition-delay: 0.34s; }
+    .from-left { transform: translateX(-10cqw); opacity: 0; }
+    .from-right { transform: translateX(10cqw); opacity: 0; }
+    .from-top { transform: translateY(-7cqh); opacity: 0; }
 
+    .trailer-scene.active .rise-up,
+    .trailer-scene.active .rise-up-delay1,
+    .trailer-scene.active .rise-up-delay2,
     .trailer-scene.active .from-left,
     .trailer-scene.active .from-right,
-    .trailer-scene.active .from-bottom,
     .trailer-scene.active .from-top {
       transform: translate(0, 0);
       opacity: 1;
     }
 
-    .sliding-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 42px;
-      overflow: hidden;
-      padding: 8px 0;
-    }
-
-    .sliding-strip {
+    /* Continuous Bottom-to-Top Rising iPhone Stream (Scene 2) */
+    .iphone-stream-col {
       display: flex;
-      gap: 16px;
-      width: max-content;
-      animation: slideCards 16s linear infinite;
+      flex-direction: column;
+      gap: 4cqh;
+      animation: streamUp 11s linear infinite;
     }
 
-    @keyframes slideCards {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .iphone-stream-col.fast {
+      animation: streamUpOffset 9.5s linear infinite;
     }
 
-    .trailer-mini-card {
-      width: 175px;
-      flex-shrink: 0;
-      background: var(--white);
-      border-radius: 14px;
-      padding: 9px;
-      color: #0f172a;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    @keyframes streamUp {
+      0% { transform: translateY(35cqh); }
+      100% { transform: translateY(-65cqh); }
     }
 
-    .trailer-mini-card img {
-      width: 100%;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 9px;
-      margin-bottom: 6px;
+    @keyframes streamUpOffset {
+      0% { transform: translateY(55cqh); }
+      100% { transform: translateY(-55cqh); }
     }
 
-    .trailer-device-img {
-      width: 100%;
-      max-width: 620px;
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    .t-pill-tag {
+      background: rgba(16, 212, 148, 0.14);
+      border: 1px solid rgba(16, 212, 148, 0.35);
+      color: #a7f3d0;
+      padding: 1.1cqh 1.4cqw;
+      border-radius: 1.2cqh;
+      font-size: 2cqh;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 1cqh;
     }
 
     .trailer-progress {
       position: absolute;
       bottom: 0;
       left: 0;
-      height: 5px;
+      height: 0.6cqh;
       background: linear-gradient(90deg, var(--emerald-bright), #7c5cff);
       width: 0%;
       transition: width 0.4s linear;
-      z-index: 30;
+      z-index: 35;
     }
 
     /* ==================== SLIDE 10: AUTO-PLAYING DESKTOP DEMO ==================== */
@@ -1095,230 +1129,409 @@
 <body>
   <div class="deck-wrapper">
 
-    <!-- SLIDE 1: 45s FULL-SCREEN APP TRAILER -->
+    <!-- SLIDE 1: 45s KEYNOTE-GRADE APP TRAILER (7 SCENES) -->
     <section class="slide slide-trailer active" data-slide="1">
+      <div class="trailer-grid-bg"></div>
       <div class="trailer-glow"></div>
 
       <div class="trailer-topbar">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="slides/logo.png" alt="Logo" style="width:34px;height:34px;border-radius:9px;background:#fff;" />
-          <span style="font-weight:800;font-size:15px;">Honest Commerce App • Official Trailer (0:45)</span>
+        <div style="display:flex;align-items:center;gap:1.2cqh;">
+          <img src="slides/logo.png" alt="Logo" style="width:4.2cqh;height:4.2cqh;border-radius:1cqh;background:#fff;" />
+          <span style="font-weight:800;font-size:2.1cqh;">Honest Commerce App • Official Trailer (0:45)</span>
         </div>
-        <div style="display:flex;gap:10px;">
+        <div style="display:flex;gap:1cqw;">
           <button class="trailer-pill" id="trailerMuteBtn" onclick="toggleTrailerMute()">🔊 Play Music</button>
           <button class="trailer-pill" onclick="startTrailer(true)">↻ Replay</button>
           <button class="trailer-pill" onclick="skipTrailer()">Skip Trailer →</button>
         </div>
       </div>
 
-      <!-- SCENE 1 (0-9s): Top-Left Headline + Right Laptop + Bottom-Left iPhone -->
+      <!-- SCENE 1 (0 - 6.5s): 3 Tall 9:19.5 iPhones Rising from Bottom -->
       <div class="trailer-scene" id="tScene1">
-        <div class="from-top" style="position:absolute;top:12%;left:5%;max-width:44%;">
-          <div class="trailer-kicker">Introducing Honest Commerce</div>
-          <div class="trailer-h1">Unused Value at Home.<br />Turned Into Opportunity.</div>
-          <div class="trailer-sub" style="margin-top:10px;">Sell or trade quality second-hand goods on desktop and mobile—without high retail prices.</div>
-        </div>
-
-        <!-- Laptop Mockup Top-Right -->
-        <div class="laptop-mockup from-right" style="position:absolute;top:13%;right:5%;width:46%;">
-          <div class="laptop-lid">
-            <div class="laptop-camera"></div>
-            <div class="laptop-screen">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span style="font-weight:800;font-size:13px;color:#0a1d37;">Honest Commerce Web</span>
-                <span style="background:#00b37e;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;">Verified Marketplace</span>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-                <div style="background:#fff;padding:6px;border-radius:8px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:72px;object-fit:cover;border-radius:6px;" />
-                  <div style="font-size:11px;font-weight:700;margin-top:4px;">City Bicycle</div>
-                  <div style="font-size:11px;color:#00b37e;font-weight:800;">$85 • Good</div>
-                </div>
-                <div style="background:#fff;padding:6px;border-radius:8px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=300&q=80" style="width:100%;height:72px;object-fit:cover;border-radius:6px;" />
-                  <div style="font-size:11px;font-weight:700;margin-top:4px;">Study Chair</div>
-                  <div style="font-size:11px;color:#00b37e;font-weight:800;">$45 • Normal</div>
-                </div>
-                <div style="background:#fff;padding:6px;border-radius:8px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=300&q=80" style="width:100%;height:72px;object-fit:cover;border-radius:6px;" />
-                  <div style="font-size:11px;font-weight:700;margin-top:4px;">Denim Jacket</div>
-                  <div style="font-size:11px;color:#00b37e;font-weight:800;">$28 • Good</div>
-                </div>
-              </div>
-            </div>
+        <div class="from-left" style="position:absolute;top:18cqh;left:4.5cqw;width:38cqw;">
+          <img src="slides/logo.png" alt="Logo" style="width:9cqh;height:9cqh;border-radius:2.2cqh;background:#fff;margin-bottom:2.2cqh;box-shadow:0 2cqh 4cqh rgba(0,0,0,0.45);" />
+          <div class="trailer-kicker">Introducing</div>
+          <div class="trailer-h1" style="margin:1.2cqh 0 1.8cqh;">Smart Second-Hand<br />Commerce.</div>
+          <div class="trailer-sub">A trusted mobile and desktop ecosystem to buy, sell, and trade quality pre-owned goods safely.</div>
+          <div style="display:flex;gap:1cqw;margin-top:3cqh;">
+            <span class="t-pill-tag">AI Verified</span>
+            <span class="t-pill-tag">Live Video Check</span>
           </div>
-          <div class="laptop-base"><div class="laptop-notch"></div></div>
         </div>
 
-        <!-- iPhone Mockup Bottom-Left -->
-        <div class="iphone-mockup from-bottom" style="position:absolute;bottom:6%;left:7%;width:225px;">
+        <!-- 3 Tall iPhones Rising from Bottom -->
+        <div class="iphone-mockup rise-up" style="position:absolute;bottom:7cqh;left:45cqw;">
           <div class="iphone-screen">
-            <div class="iphone-island"></div>
-            <div style="font-weight:800;font-size:12px;color:#0a1d37;margin-bottom:6px;">Mobile Feed</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <div style="background:#f8fafc;padding:5px;border-radius:8px;">
-                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=250&q=80" style="width:100%;height:56px;object-fit:cover;border-radius:5px;" />
-                <div style="font-size:10px;font-weight:700;">Desk Lamp</div>
-                <div style="font-size:10px;color:#00b37e;font-weight:800;">$24</div>
-              </div>
-              <div style="background:#f8fafc;padding:5px;border-radius:8px;">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=250&q=80" style="width:100%;height:56px;object-fit:cover;border-radius:5px;" />
-                <div style="font-size:10px;font-weight:700;">Sneakers</div>
-                <div style="font-size:10px;color:#00b37e;font-weight:800;">$38</div>
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.9cqh;color:#0a1d37;margin-bottom:1cqh;">Marketplace</div>
+              <div style="background:#e2e8f0;padding:0.9cqh 1.2cqh;border-radius:999px;font-size:1.4cqh;color:#475569;margin-bottom:1.2cqh;">Search verified items...</div>
+              <div style="display:flex;flex-direction:column;gap:1.1cqh;">
+                <div style="background:#fff;padding:0.9cqh;border-radius:1.4cqh;border:1px solid #e2e8f0;">
+                  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=400&q=80" style="width:100%;height:14cqh;object-fit:cover;border-radius:1cqh;" />
+                  <div style="font-size:1.7cqh;font-weight:800;margin-top:0.6cqh;">City Bicycle</div>
+                  <div style="font-size:1.6cqh;color:#00b37e;font-weight:800;">$85 • Good</div>
+                </div>
+                <div style="background:#fff;padding:0.9cqh;border-radius:1.4cqh;border:1px solid #e2e8f0;">
+                  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80" style="width:100%;height:14cqh;object-fit:cover;border-radius:1cqh;" />
+                  <div style="font-size:1.7cqh;font-weight:800;margin-top:0.6cqh;">Desk Lamp</div>
+                  <div style="font-size:1.6cqh;color:#00b37e;font-weight:800;">$24 • Normal</div>
+                </div>
               </div>
             </div>
+            <div class="iphone-homebar"></div>
+          </div>
+        </div>
+
+        <div class="iphone-mockup rise-up-delay1" style="position:absolute;bottom:14cqh;left:63cqw;z-index:4;">
+          <div class="iphone-screen" style="background:#0a1d37;color:#fff;">
+            <div>
+              <div class="iphone-statusbar" style="color:#fff;"><span>9:41</span><div class="iphone-island" style="background:#020617;"></div><span>5G</span></div>
+              <div style="text-align:center;margin:1.8cqh 0;">
+                <img src="slides/logo.png" style="width:7.5cqh;height:7.5cqh;border-radius:1.8cqh;background:#fff;margin-bottom:1cqh;" />
+                <div style="font-weight:800;font-size:2.1cqh;">Honest Commerce</div>
+                <div style="font-size:1.45cqh;color:#10d494;font-weight:700;">Smart • Simple • Safe</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08);padding:1.2cqh;border-radius:1.4cqh;margin-bottom:1.2cqh;">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:1cqh;" />
+                <div style="font-size:1.7cqh;font-weight:800;margin-top:0.7cqh;">Wireless Headphones</div>
+                <div style="font-size:1.5cqh;color:#10d494;font-weight:700;">$35 • AI Approved</div>
+              </div>
+              <div style="background:#00b37e;color:#fff;text-align:center;padding:1.2cqh;border-radius:1.2cqh;font-size:1.6cqh;font-weight:800;">Explore Catalog</div>
+            </div>
+            <div class="iphone-homebar"></div>
+          </div>
+        </div>
+
+        <div class="iphone-mockup rise-up-delay2" style="position:absolute;bottom:4cqh;left:80cqw;">
+          <div class="iphone-screen">
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.9cqh;color:#0a1d37;margin-bottom:1.2cqh;">Trending Now</div>
+              <div style="display:flex;flex-direction:column;gap:1.1cqh;">
+                <div style="background:#fff;padding:0.9cqh;border-radius:1.4cqh;border:1px solid #e2e8f0;">
+                  <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" style="width:100%;height:14cqh;object-fit:cover;border-radius:1cqh;" />
+                  <div style="font-size:1.7cqh;font-weight:800;margin-top:0.6cqh;">Running Sneakers</div>
+                  <div style="font-size:1.6cqh;color:#00b37e;font-weight:800;">$38 • Good</div>
+                </div>
+                <div style="background:#fff;padding:0.9cqh;border-radius:1.4cqh;border:1px solid #e2e8f0;">
+                  <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" style="width:100%;height:14cqh;object-fit:cover;border-radius:1cqh;" />
+                  <div style="font-size:1.7cqh;font-weight:800;margin-top:0.6cqh;">Smartwatch S7</div>
+                  <div style="font-size:1.6cqh;color:#00b37e;font-weight:800;">$95 • Good</div>
+                </div>
+              </div>
+            </div>
+            <div class="iphone-homebar"></div>
           </div>
         </div>
       </div>
 
-      <!-- SCENE 2 (9-18s): Left iPhone Profile + Right Laptop Catalog + Top-Right Copy -->
+      <!-- SCENE 2 (6.5 - 13s): Continuous Bottom-to-Top Gliding iPhone Streams -->
       <div class="trailer-scene" id="tScene2">
-        <div class="iphone-mockup from-left" style="position:absolute;top:14%;left:5%;width:255px;">
-          <div class="iphone-screen">
-            <div class="iphone-island"></div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-              <div style="width:32px;height:32px;border-radius:50%;background:#0a1d37;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">VL</div>
-              <div>
-                <div style="font-size:12px;font-weight:800;">Valeria's Profile</div>
-                <div style="font-size:10px;color:#00b37e;font-weight:700;">Preferred Categories</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
-              <span style="background:#00b37e;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;">Electronics ✓</span>
-              <span style="background:#00b37e;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;">Academic ✓</span>
-              <span style="background:#00b37e;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;">Clothes ✓</span>
-            </div>
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:105px;object-fit:cover;border-radius:10px;" />
-            <div style="font-size:11px;font-weight:800;margin-top:6px;">Saved: Wireless Headphones</div>
-            <div style="font-size:11px;color:#00b37e;font-weight:800;">$35 • Good Condition</div>
+        <div class="from-left" style="position:absolute;top:20cqh;left:5cqw;width:41cqw;">
+          <div class="trailer-kicker">The Problem &amp; The Opportunity</div>
+          <div class="trailer-h1" style="margin:1.2cqh 0 2cqh;">Unused Value at Home.<br />Monetized Instantly.</div>
+          <div class="trailer-sub">Households accumulate clothes, furniture, and electronics while new retail prices keep rising.</div>
+          <div style="display:flex;flex-direction:column;gap:1.5cqh;margin-top:3.2cqh;">
+            <div class="t-pill-tag">01 • Turn idle items into extra cash</div>
+            <div class="t-pill-tag">02 • Avoid unreliable social media feeds</div>
+            <div class="t-pill-tag">03 • Save time with verified listings</div>
           </div>
         </div>
 
-        <div class="from-top" style="position:absolute;top:12%;left:29%;right:5%;">
-          <div class="trailer-kicker">Personalized Experience</div>
-          <div class="trailer-h1">Profiles, Favorites &amp; Real-Time Catalog</div>
-          <div class="trailer-sub">Save your favorite categories and browse verified second-hand listings tailored to what you need.</div>
-        </div>
-
-        <div class="laptop-mockup from-bottom" style="position:absolute;bottom:8%;right:5%;width:54%;">
-          <div class="laptop-lid">
-            <div class="laptop-camera"></div>
-            <div class="laptop-screen">
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-                <div style="background:#fff;padding:5px;border-radius:7px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=250&q=80" style="width:100%;height:68px;object-fit:cover;border-radius:5px;" />
-                  <div style="font-size:10px;font-weight:700;">Keyboard</div>
-                  <div style="font-size:10px;color:#00b37e;font-weight:800;">$42</div>
+        <!-- Continuous Rising iPhone Columns on Right Half -->
+        <div style="position:absolute;top:0;bottom:0;right:4cqw;width:46cqw;display:flex;gap:3cqw;overflow:hidden;">
+          <div class="iphone-stream-col">
+            <div class="iphone-mockup">
+              <div class="iphone-screen">
+                <div>
+                  <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+                  <div style="font-weight:800;font-size:1.9cqh;margin-bottom:1cqh;">Fashion &amp; Gear</div>
+                  <img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=400&q=80" style="width:100%;height:19cqh;object-fit:cover;border-radius:1.2cqh;margin-bottom:1cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;">Denim Jacket • $28</div>
+                  <div style="font-size:1.5cqh;color:#00b37e;font-weight:700;margin-bottom:1.4cqh;">Condition: Good ✓</div>
+                  <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" style="width:100%;height:17cqh;object-fit:cover;border-radius:1.2cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;margin-top:0.6cqh;">Campus Backpack • $22</div>
                 </div>
-                <div style="background:#fff;padding:5px;border-radius:7px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=250&q=80" style="width:100%;height:68px;object-fit:cover;border-radius:5px;" />
-                  <div style="font-size:10px;font-weight:700;">Smartwatch</div>
-                  <div style="font-size:10px;color:#00b37e;font-weight:800;">$95</div>
+                <div class="iphone-homebar"></div>
+              </div>
+            </div>
+            <div class="iphone-mockup">
+              <div class="iphone-screen">
+                <div>
+                  <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+                  <div style="font-weight:800;font-size:1.9cqh;margin-bottom:1cqh;">Home &amp; Study</div>
+                  <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=400&q=80" style="width:100%;height:20cqh;object-fit:cover;border-radius:1.2cqh;margin-bottom:1cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;">Wooden Study Chair • $45</div>
+                  <div style="font-size:1.5cqh;color:#00b37e;font-weight:700;">Condition: Normal ✓</div>
                 </div>
-                <div style="background:#fff;padding:5px;border-radius:7px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=250&q=80" style="width:100%;height:68px;object-fit:cover;border-radius:5px;" />
-                  <div style="font-size:10px;font-weight:700;">Guitar</div>
-                  <div style="font-size:10px;color:#00b37e;font-weight:800;">$110</div>
-                </div>
-                <div style="background:#fff;padding:5px;border-radius:7px;border:1px solid #e2e8f0;">
-                  <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=250&q=80" style="width:100%;height:68px;object-fit:cover;border-radius:5px;" />
-                  <div style="font-size:10px;font-weight:700;">Espresso</div>
-                  <div style="font-size:10px;color:#00b37e;font-weight:800;">$55</div>
-                </div>
+                <div class="iphone-homebar"></div>
               </div>
             </div>
           </div>
-          <div class="laptop-base"><div class="laptop-notch"></div></div>
+
+          <div class="iphone-stream-col fast">
+            <div class="iphone-mockup">
+              <div class="iphone-screen">
+                <div>
+                  <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+                  <div style="font-weight:800;font-size:1.9cqh;margin-bottom:1cqh;">Tech &amp; Music</div>
+                  <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80" style="width:100%;height:19cqh;object-fit:cover;border-radius:1.2cqh;margin-bottom:1cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;">Acoustic Guitar • $110</div>
+                  <div style="font-size:1.5cqh;color:#00b37e;font-weight:700;margin-bottom:1.4cqh;">Condition: Good ✓</div>
+                  <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=400&q=80" style="width:100%;height:17cqh;object-fit:cover;border-radius:1.2cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;margin-top:0.6cqh;">Espresso Maker • $55</div>
+                </div>
+                <div class="iphone-homebar"></div>
+              </div>
+            </div>
+            <div class="iphone-mockup">
+              <div class="iphone-screen">
+                <div>
+                  <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+                  <div style="font-weight:800;font-size:1.9cqh;margin-bottom:1cqh;">Academic Hub</div>
+                  <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" style="width:100%;height:20cqh;object-fit:cover;border-radius:1.2cqh;margin-bottom:1cqh;" />
+                  <div style="font-weight:800;font-size:1.8cqh;">Calculus Textbook • $18</div>
+                  <div style="font-size:1.5cqh;color:#00b37e;font-weight:700;">Condition: Good ✓</div>
+                </div>
+                <div class="iphone-homebar"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- SCENE 3 (18-27s): AI Verification Laptop + iPhone + Bottom Sliding Strip -->
+      <!-- SCENE 3 (13 - 19.5s): Desktop 16:10 MacBook + Rising iPhone Profile & Favorites -->
       <div class="trailer-scene" id="tScene3">
-        <div class="from-top" style="position:absolute;top:9%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:flex-end;">
+        <div class="from-top" style="position:absolute;top:8.5cqh;left:4.5cqw;right:4.5cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;">
           <div>
-            <div class="trailer-kicker">Artificial Intelligence Trust</div>
-            <div class="trailer-h1">AI Condition Check &amp; Auto-Tagging</div>
+            <div class="trailer-kicker">Personalized Experience</div>
+            <div class="trailer-h1" style="font-size:5.1cqh;">User Profiles &amp; Favorite Categories</div>
           </div>
-          <div class="trailer-sub" style="max-width:42%;text-align:right;">Strictly classified as "Good" or "Normal"—damaged items are rejected automatically.</div>
+          <div class="trailer-sub" style="max-width:34cqw;text-align:right;font-size:2.1cqh;">Seamless sync between web desktop and mobile iPhone.</div>
         </div>
 
-        <div class="laptop-mockup from-left" style="position:absolute;top:27%;left:5%;width:48%;">
+        <!-- 16:10 MacBook Pro -->
+        <div class="laptop-mockup from-left" style="position:absolute;bottom:7cqh;left:4.5cqw;width:54cqw;">
           <div class="laptop-lid">
             <div class="laptop-camera"></div>
-            <div class="laptop-screen" style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;">
-              <div style="position:relative;height:110px;border-radius:8px;overflow:hidden;">
-                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=300&q=80" style="width:100%;height:100%;object-fit:cover;" />
-                <div class="scan-line"></div>
+            <div class="laptop-screen" style="display:grid;grid-template-columns:13cqw 1fr;">
+              <div style="background:#0a1d37;color:#fff;padding:1.4cqh;display:flex;flex-direction:column;gap:0.9cqh;">
+                <div style="display:flex;align-items:center;gap:0.7cqh;font-weight:800;font-size:1.5cqh;margin-bottom:1cqh;">
+                  <img src="slides/logo.png" style="width:2.4cqh;height:2.4cqh;border-radius:0.5cqh;background:#fff;" />
+                  <span>Honest</span>
+                </div>
+                <div style="background:#00b37e;padding:0.8cqh 1cqh;border-radius:0.7cqh;font-size:1.35cqh;font-weight:700;">Marketplace</div>
+                <div style="padding:0.7cqh 1cqh;font-size:1.35cqh;color:#cbd5e1;">Favorites</div>
+                <div style="padding:0.7cqh 1cqh;font-size:1.35cqh;color:#cbd5e1;">My Trades</div>
+                <div style="padding:0.7cqh 1cqh;font-size:1.35cqh;color:#cbd5e1;">Video Calls</div>
               </div>
-              <div style="font-size:12px;display:flex;flex-direction:column;gap:5px;">
-                <strong style="color:#0a1d37;font-size:14px;">AI Inspection Complete</strong>
-                <span style="color:#00b37e;font-weight:800;">✓ Status: Good Condition</span>
-                <span style="color:#475569;">Tags: #keyboard #electronics #ucab</span>
+              <div style="padding:1.4cqh;display:flex;flex-direction:column;gap:1.1cqh;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-weight:800;font-size:1.7cqh;color:#0a1d37;">Personalized Feed (12 Items)</span>
+                  <span style="background:#00b37e;color:#fff;padding:0.5cqh 1cqh;border-radius:999px;font-size:1.2cqh;font-weight:700;">+ Sell / Trade</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1cqh;flex:1;">
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">City Bicycle</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Good</span><span style="font-weight:800;">$85</span></div>
+                    </div>
+                  </div>
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">Keyboard</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Good</span><span style="font-weight:800;">$42</span></div>
+                    </div>
+                  </div>
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">Watch S7</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Good</span><span style="font-weight:800;">$95</span></div>
+                    </div>
+                  </div>
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">Denim Jacket</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Good</span><span style="font-weight:800;">$28</span></div>
+                    </div>
+                  </div>
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">Study Chair</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Normal</span><span style="font-weight:800;">$45</span></div>
+                    </div>
+                  </div>
+                  <div style="background:#fff;padding:0.7cqh;border-radius:0.9cqh;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;">
+                    <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=300&q=80" style="width:100%;height:11.5cqh;object-fit:cover;border-radius:0.6cqh;" />
+                    <div>
+                      <div style="font-size:1.35cqh;font-weight:800;">Guitar</div>
+                      <div style="display:flex;justify-content:space-between;font-size:1.2cqh;margin-top:0.2cqh;"><span style="color:#00b37e;font-weight:700;">Good</span><span style="font-weight:800;">$110</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <div class="laptop-base"><div class="laptop-notch"></div></div>
         </div>
 
-        <div class="iphone-mockup from-right" style="position:absolute;top:24%;right:7%;width:225px;">
+        <!-- Rising Tall iPhone Profile -->
+        <div class="iphone-mockup rise-up" style="position:absolute;bottom:6cqh;right:6cqw;">
           <div class="iphone-screen">
-            <div class="iphone-island"></div>
-            <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:8px;border-radius:10px;text-align:center;margin-bottom:8px;">
-              <div style="font-size:11px;font-weight:800;color:#065f46;">Quality Gate Active</div>
-              <div style="font-size:10px;color:#047857;">Damaged goods blocked</div>
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="display:flex;align-items:center;gap:1cqh;margin-bottom:1.2cqh;">
+                <div style="width:4.5cqh;height:4.5cqh;border-radius:50%;background:#0a1d37;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.6cqh;">VL</div>
+                <div>
+                  <div style="font-weight:800;font-size:1.7cqh;">Valeria Leon</div>
+                  <div style="font-size:1.35cqh;color:#00b37e;font-weight:700;">Preferred Categories</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.6cqh;flex-wrap:wrap;margin-bottom:1.4cqh;">
+                <span style="background:#00b37e;color:#fff;padding:0.4cqh 1cqh;border-radius:999px;font-size:1.25cqh;font-weight:700;">Electronics ✓</span>
+                <span style="background:#00b37e;color:#fff;padding:0.4cqh 1cqh;border-radius:999px;font-size:1.25cqh;font-weight:700;">Academic ✓</span>
+                <span style="background:#00b37e;color:#fff;padding:0.4cqh 1cqh;border-radius:999px;font-size:1.25cqh;font-weight:700;">Clothes ✓</span>
+              </div>
+              <div style="font-weight:800;font-size:1.5cqh;margin-bottom:0.8cqh;">Saved Favorites</div>
+              <div style="display:flex;flex-direction:column;gap:1cqh;">
+                <div style="background:#fff;padding:0.8cqh;border-radius:1.2cqh;border:1px solid #cbd5e1;">
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:12cqh;object-fit:cover;border-radius:0.8cqh;" />
+                  <div style="font-size:1.5cqh;font-weight:700;margin-top:0.5cqh;">Headphones • $35</div>
+                </div>
+                <div style="background:#fff;padding:0.8cqh;border-radius:1.2cqh;border:1px solid #cbd5e1;">
+                  <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=300&q=80" style="width:100%;height:12cqh;object-fit:cover;border-radius:0.8cqh;" />
+                  <div style="font-size:1.5cqh;font-weight:700;margin-top:0.5cqh;">Calculus Book • $18</div>
+                </div>
+              </div>
             </div>
-            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=250&q=80" style="width:100%;height:82px;object-fit:cover;border-radius:8px;" />
-            <div style="font-size:11px;font-weight:700;margin-top:5px;">Calculus Textbook • $18</div>
-          </div>
-        </div>
-
-        <!-- Full-Width Sliding Product Strip -->
-        <div class="sliding-track">
-          <div class="sliding-strip">
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">City Bicycle • $85</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Headphones • $35</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Sneakers • $38</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c27ff?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Backpack • $22</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Smartwatch • $95</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">City Bicycle • $85</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Headphones • $35</div></div>
-            <div class="trailer-mini-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" /><div style="font-weight:800;font-size:12px;">Sneakers • $38</div></div>
+            <div class="iphone-homebar"></div>
           </div>
         </div>
       </div>
 
-      <!-- SCENE 4 (27-36s): Flexible Trade iPhone + Live Video Laptop -->
+      <!-- SCENE 4 (19.5 - 26s): AI Verification Laptop + Quality Gate iPhone -->
       <div class="trailer-scene" id="tScene4">
-        <div class="iphone-mockup from-left" style="position:absolute;top:13%;left:6%;width:250px;">
+        <div class="from-top" style="position:absolute;top:8.5cqh;left:4.5cqw;right:4.5cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;">
+          <div>
+            <div class="trailer-kicker">Artificial Intelligence Engine</div>
+            <div class="trailer-h1" style="font-size:5.1cqh;">AI Quality Check &amp; Auto-Tagging</div>
+          </div>
+          <div class="trailer-sub" style="max-width:35cqw;text-align:right;font-size:2.1cqh;">Automated inspection ensures only "Good" and "Normal" items go live.</div>
+        </div>
+
+        <div class="laptop-mockup from-left" style="position:absolute;bottom:7cqh;left:4.5cqw;width:54cqw;">
+          <div class="laptop-lid">
+            <div class="laptop-camera"></div>
+            <div class="laptop-screen" style="padding:2.2cqh;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:1.2cqh;">
+                <span style="font-weight:800;font-size:2.1cqh;color:#0a1d37;">AI Verification Scanner</span>
+                <span style="background:#dcfce7;color:#15803d;padding:0.5cqh 1.2cqh;border-radius:999px;font-size:1.4cqh;font-weight:800;">✓ Status: Good</span>
+              </div>
+              <div style="display:grid;grid-template-columns:19cqw 1fr;gap:2cqw;align-items:center;flex:1;padding:1.5cqh 0;">
+                <div style="position:relative;height:22cqh;border-radius:1.4cqh;overflow:hidden;border:2px solid #00b37e;">
+                  <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" style="width:100%;height:100%;object-fit:cover;" />
+                  <div class="scan-line"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:1.3cqh;">
+                  <div style="font-size:2.1cqh;font-weight:800;">Mechanical Keyboard</div>
+                  <div style="font-size:1.65cqh;color:#00b37e;font-weight:800;">Surface &amp; Keys: 96% Intact</div>
+                  <div style="font-size:1.5cqh;color:#475569;">Auto-Generated Tags:</div>
+                  <div style="display:flex;gap:0.7cqh;flex-wrap:wrap;">
+                    <span style="background:#e2e8f0;padding:0.5cqh 1cqh;border-radius:999px;font-size:1.35cqh;font-weight:700;">#keyboard</span>
+                    <span style="background:#e2e8f0;padding:0.5cqh 1cqh;border-radius:999px;font-size:1.35cqh;font-weight:700;">#electronics</span>
+                    <span style="background:#e2e8f0;padding:0.5cqh 1cqh;border-radius:999px;font-size:1.35cqh;font-weight:700;">#good-condition</span>
+                  </div>
+                </div>
+              </div>
+              <div style="background:#0a1d37;color:#fff;text-align:center;padding:1.2cqh;border-radius:1cqh;font-size:1.6cqh;font-weight:800;">Listing Published With Smart Visibility</div>
+            </div>
+          </div>
+          <div class="laptop-base"><div class="laptop-notch"></div></div>
+        </div>
+
+        <div class="iphone-mockup rise-up" style="position:absolute;bottom:6cqh;right:6cqw;">
           <div class="iphone-screen">
-            <div class="iphone-island"></div>
-            <div style="font-weight:800;font-size:12px;color:#0a1d37;margin-bottom:8px;">Flexible Direct Trade</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f8fafc;padding:8px;border-radius:10px;margin-bottom:8px;">
-              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" style="width:68px;height:52px;object-fit:cover;border-radius:6px;" />
-              <span style="font-weight:800;color:#0a1d37;">⇄</span>
-              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=200&q=80" style="width:68px;height:52px;object-fit:cover;border-radius:6px;" />
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.9cqh;color:#0a1d37;margin-bottom:1.1cqh;">Quality Filter</div>
+              <div style="background:#dcfce7;border:1px solid #86efac;padding:1.2cqh;border-radius:1.2cqh;margin-bottom:1cqh;">
+                <div style="font-weight:800;font-size:1.5cqh;color:#166534;">✓ Good Condition</div>
+                <div style="font-size:1.25cqh;color:#15803d;">Approved for marketplace</div>
+              </div>
+              <div style="background:#fef9c3;border:1px solid #fde047;padding:1.2cqh;border-radius:1.2cqh;margin-bottom:1cqh;">
+                <div style="font-weight:800;font-size:1.5cqh;color:#854d0e;">✓ Normal Condition</div>
+                <div style="font-size:1.25cqh;color:#a16207;">Minor wear, fully working</div>
+              </div>
+              <div style="background:#fee2e2;border:1px solid #fca5a5;padding:1.2cqh;border-radius:1.2cqh;margin-bottom:1.2cqh;">
+                <div style="font-weight:800;font-size:1.5cqh;color:#991b1b;">✕ Severely Damaged</div>
+                <div style="font-size:1.25cqh;color:#b91c1c;">Automatically rejected</div>
+              </div>
+              <div style="background:#0a1d37;color:#fff;padding:1.2cqh;border-radius:1.2cqh;text-align:center;">
+                <div style="font-size:1.3cqh;color:#10d494;font-weight:700;">AI Trust Shield</div>
+                <div style="font-size:2.1cqh;font-weight:800;">100% Verified Listings</div>
+              </div>
             </div>
-            <div style="background:#ecfdf5;color:#065f46;font-size:11px;font-weight:700;padding:8px;border-radius:8px;text-align:center;">
-              Cash Difference: +$11
+            <div class="iphone-homebar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5 (26 - 32.5s): Flexible Trading + Price Difference -->
+      <div class="trailer-scene" id="tScene5">
+        <div class="from-top" style="position:absolute;top:9cqh;left:4.5cqw;right:4.5cqw;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div class="trailer-kicker">Flexible Exchanges</div>
+            <div class="trailer-h1">Trade Directly + Cash Difference</div>
+          </div>
+          <div class="trailer-sub" style="max-width:40cqw;text-align:right;">Swap items directly and pay or receive only the price difference.</div>
+        </div>
+
+        <div class="iphone-mockup rise-up" style="position:absolute;bottom:6cqh;left:6cqw;">
+          <div class="iphone-screen">
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.9cqh;color:#0a1d37;margin-bottom:1.4cqh;">Swap Proposal</div>
+              <div style="background:#fff;padding:1cqh;border-radius:1.3cqh;border:1px solid #e2e8f0;margin-bottom:1cqh;">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:12cqh;object-fit:cover;border-radius:0.9cqh;" />
+                <div style="font-size:1.55cqh;font-weight:800;margin-top:0.5cqh;">Your Headphones • $35</div>
+              </div>
+              <div style="text-align:center;font-weight:800;font-size:2.4cqh;color:#00b37e;margin:0.4cqh 0;">⇄</div>
+              <div style="background:#fff;padding:1cqh;border-radius:1.3cqh;border:1px solid #e2e8f0;margin-bottom:1.2cqh;">
+                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" style="width:100%;height:12cqh;object-fit:cover;border-radius:0.9cqh;" />
+                <div style="font-size:1.55cqh;font-weight:800;margin-top:0.5cqh;">Desk Lamp • $24</div>
+              </div>
+              <div style="background:#00b37e;color:#fff;padding:1.1cqh;border-radius:1.1cqh;text-align:center;font-size:1.5cqh;font-weight:800;">Receive +$11 Difference</div>
             </div>
+            <div class="iphone-homebar"></div>
           </div>
         </div>
 
-        <div class="from-top" style="position:absolute;top:11%;right:6%;max-width:52%;text-align:right;">
-          <div class="trailer-kicker">Safe &amp; Transparent</div>
-          <div class="trailer-h1">Trade Directly + Live Video Check</div>
-          <div class="trailer-sub" style="margin-top:8px;">Pay or receive the price difference, then verify real item condition on a live call before confirming.</div>
-        </div>
-
-        <div class="laptop-mockup from-bottom" style="position:absolute;bottom:7%;right:6%;width:52%;">
+        <div class="laptop-mockup from-right" style="position:absolute;bottom:7cqh;right:4.5cqw;width:54cqw;">
           <div class="laptop-lid">
             <div class="laptop-camera"></div>
-            <div class="laptop-screen" style="background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px;gap:14px;">
-              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" style="width:140px;height:105px;object-fit:cover;border-radius:10px;border:2px solid #10d494;" />
-              <div style="flex:1;">
-                <div style="color:#10d494;font-size:11px;font-weight:800;">● LIVE VIDEO VERIFICATION</div>
-                <div style="font-size:14px;font-weight:800;margin:4px 0;">Inspecting Desk Lamp Live</div>
-                <div style="font-size:11px;color:#cbd5e1;">No-Return Policy protected by live inspection.</div>
+            <div class="laptop-screen" style="padding:2.2cqh;justify-content:space-between;">
+              <div style="font-weight:800;font-size:2.1cqh;color:#0a1d37;border-bottom:1px solid #e2e8f0;padding-bottom:1.2cqh;">Trade Agreement Summary</div>
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:1.5cqw;align-items:center;padding:1.5cqh 0;">
+                <div style="background:#fff;padding:1.4cqh;border-radius:1.2cqh;border:1px solid #cbd5e1;text-align:center;">
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:0.9cqh;margin-bottom:0.8cqh;" />
+                  <div style="font-weight:800;font-size:1.6cqh;">Headphones</div>
+                  <div style="color:#00b37e;font-weight:800;font-size:1.8cqh;">$35</div>
+                </div>
+                <div style="font-size:3.2cqh;font-weight:800;color:#0a1d37;">⇄</div>
+                <div style="background:#fff;padding:1.4cqh;border-radius:1.2cqh;border:1px solid #cbd5e1;text-align:center;">
+                  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:0.9cqh;margin-bottom:0.8cqh;" />
+                  <div style="font-weight:800;font-size:1.6cqh;">Desk Lamp</div>
+                  <div style="color:#00b37e;font-weight:800;font-size:1.8cqh;">$24</div>
+                </div>
+              </div>
+              <div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:1.3cqh;border-radius:1cqh;text-align:center;font-size:1.7cqh;font-weight:800;">
+                Owner Agreement Confirmed: Desk Lamp + $11 Cash
               </div>
             </div>
           </div>
@@ -1326,16 +1539,118 @@
         </div>
       </div>
 
-      <!-- SCENE 5 (36-45s): Grand Finale -->
-      <div class="trailer-scene" id="tScene5">
-        <div class="from-left" style="position:absolute;top:24%;left:6%;max-width:44%;">
-          <img src="slides/logo.png" alt="Logo" style="width:76px;height:76px;border-radius:18px;background:#fff;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,0.4);" />
-          <div class="trailer-kicker">Smart • Simple • Sustainable</div>
-          <div class="trailer-h1" style="margin:8px 0 12px;">Buy it. Sell it. Trade it.</div>
-          <div class="trailer-sub">Welcome to Honest Commerce App.</div>
+      <!-- SCENE 6 (32.5 - 39s): Mandatory Live Video Verification -->
+      <div class="trailer-scene" id="tScene6">
+        <div class="from-top" style="position:absolute;top:8.5cqh;left:4.5cqw;right:4.5cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;">
+          <div>
+            <div class="trailer-kicker">Transparency &amp; Trust</div>
+            <div class="trailer-h1" style="font-size:5.1cqh;">Mandatory Live Video Verification</div>
+          </div>
+          <div class="trailer-sub" style="max-width:35cqw;text-align:right;font-size:2.1cqh;">Because trades have a no-return policy, users inspect items live before confirming.</div>
         </div>
-        <div style="position:absolute;top:16%;right:4%;width:50%;display:flex;justify-content:center;">
-          <img class="trailer-device-img from-right" src="slides/9.webp" alt="Honest Commerce Desktop & Mobile" />
+
+        <div class="laptop-mockup from-left" style="position:absolute;bottom:7cqh;left:4.5cqw;width:54cqw;">
+          <div class="laptop-lid">
+            <div class="laptop-camera"></div>
+            <div class="laptop-screen" style="background:#0f172a;color:#fff;padding:2cqh;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:#10d494;font-weight:800;font-size:1.6cqh;">● LIVE VIDEO CALL • 00:18</span>
+                <span style="background:rgba(16,212,148,0.2);color:#10d494;padding:0.4cqh 1cqh;border-radius:999px;font-size:1.3cqh;font-weight:700;">HD Verified</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 16cqw;gap:1.5cqw;align-items:stretch;height:42cqh;padding:1.4cqh 0 0;">
+                <div style="position:relative;height:100%;border-radius:1.4cqh;overflow:hidden;border:2px solid #10d494;">
+                  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80" style="width:100%;height:100%;object-fit:cover;" />
+                  <div style="position:absolute;bottom:1.2cqh;left:1.2cqh;background:rgba(0,0,0,0.72);padding:0.5cqh 1.1cqh;border-radius:0.7cqh;font-size:1.35cqh;font-weight:700;">Trader demonstrating Desk Lamp live</div>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1cqh;">
+                  <div style="height:12cqh;border-radius:1cqh;overflow:hidden;border:2px solid #7c5cff;">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:100%;object-fit:cover;" />
+                  </div>
+                  <div style="background:rgba(255,255,255,0.08);padding:1cqh;border-radius:0.9cqh;font-size:1.2cqh;line-height:1.45;color:#cbd5e1;">
+                    ✓ Audio Active<br />✓ Condition Checked<br />✓ Cash Gap Agreed
+                  </div>
+                  <div style="background:#00b37e;color:#fff;padding:1.2cqh;border-radius:1cqh;text-align:center;font-weight:800;font-size:1.45cqh;">✓ Confirm Trade</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"><div class="laptop-notch"></div></div>
+        </div>
+
+        <div class="iphone-mockup rise-up" style="position:absolute;bottom:6cqh;right:6cqw;">
+          <div class="iphone-screen" style="background:#0f172a;color:#fff;">
+            <div>
+              <div class="iphone-statusbar" style="color:#fff;"><span>9:41</span><div class="iphone-island" style="background:#020617;"></div><span>5G</span></div>
+              <div style="color:#10d494;font-weight:800;font-size:1.5cqh;margin-bottom:1cqh;">● Live Inspection</div>
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" style="width:100%;height:26cqh;object-fit:cover;border-radius:1.4cqh;border:2px solid #10d494;margin-bottom:1.2cqh;" />
+              <div style="background:rgba(255,255,255,0.08);padding:1.2cqh;border-radius:1.2cqh;font-size:1.35cqh;line-height:1.45;">
+                <strong style="color:#fbbf24;">No-Return Policy:</strong><br />
+                Both traders confirmed item state in real time.
+              </div>
+            </div>
+            <div style="background:#00b37e;color:#fff;padding:1.2cqh;border-radius:1.2cqh;text-align:center;font-weight:800;font-size:1.6cqh;">Trade Confirmed ✓</div>
+            <div class="iphone-homebar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 7 (39 - 45s): Grand Finale -->
+      <div class="trailer-scene" id="tScene7">
+        <div class="from-top" style="position:absolute;top:10cqh;left:0;right:0;text-align:center;">
+          <div style="display:inline-flex;align-items:center;gap:1.4cqh;margin-bottom:1.2cqh;">
+            <img src="slides/logo.png" style="width:6.8cqh;height:6.8cqh;border-radius:1.6cqh;background:#fff;box-shadow:0 1.5cqh 3.5cqh rgba(0,0,0,0.4);" />
+            <span style="font-size:4.2cqh;font-weight:800;">Honest Commerce App</span>
+          </div>
+          <div class="trailer-h1" style="color:#10d494;font-size:6.2cqh;">Buy it. Sell it. Trade it.</div>
+          <div class="trailer-sub" style="margin-top:0.6cqh;">Smart • Simple • Sustainable</div>
+        </div>
+
+        <!-- 3 Fanned Devices Across Bottom -->
+        <div class="iphone-mockup rise-up-delay1" style="position:absolute;bottom:-5cqh;left:6cqw;">
+          <div class="iphone-screen">
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.8cqh;margin-bottom:1cqh;">Sell Fast</div>
+              <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:1cqh;" />
+              <div style="font-weight:800;font-size:1.55cqh;margin:0.6cqh 0 1.2cqh;">City Bicycle • $85</div>
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:1cqh;" />
+              <div style="font-weight:800;font-size:1.55cqh;margin-top:0.6cqh;">Running Sneakers • $38</div>
+            </div>
+            <div class="iphone-homebar"></div>
+          </div>
+        </div>
+
+        <div class="laptop-mockup rise-up" style="position:absolute;bottom:3cqh;left:26.5cqw;width:47cqw;z-index:5;">
+          <div class="laptop-lid">
+            <div class="laptop-camera"></div>
+            <div class="laptop-screen" style="background:#0a1d37;color:#fff;padding:2.4cqh;justify-content:space-between;align-items:center;text-align:center;">
+              <img src="slides/logo.png" style="width:8.5cqh;height:8.5cqh;border-radius:2cqh;background:#fff;box-shadow:0 1cqh 3cqh rgba(0,0,0,0.4);" />
+              <div>
+                <div style="font-size:2.9cqh;font-weight:800;">Turn Clutter Into Opportunity</div>
+                <div style="font-size:1.65cqh;color:#10d494;font-weight:700;margin-top:0.6cqh;">AI Verified • Local • Live Video Protected</div>
+              </div>
+              <div style="display:flex;gap:1cqw;">
+                <span class="t-pill-tag" style="font-size:1.45cqh;padding:0.7cqh 1.2cqh;">Extra Income</span>
+                <span class="t-pill-tag" style="font-size:1.45cqh;padding:0.7cqh 1.2cqh;">Direct Swaps</span>
+                <span class="t-pill-tag" style="font-size:1.45cqh;padding:0.7cqh 1.2cqh;">Save Time</span>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"><div class="laptop-notch"></div></div>
+        </div>
+
+        <div class="iphone-mockup rise-up-delay2" style="position:absolute;bottom:-5cqh;right:6cqw;">
+          <div class="iphone-screen">
+            <div>
+              <div class="iphone-statusbar"><span>9:41</span><div class="iphone-island"></div><span>5G</span></div>
+              <div style="font-weight:800;font-size:1.8cqh;margin-bottom:1cqh;">Trade Safely</div>
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:1cqh;" />
+              <div style="font-weight:800;font-size:1.55cqh;margin:0.6cqh 0 1.2cqh;">Headphones • $35</div>
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" style="width:100%;height:15cqh;object-fit:cover;border-radius:1cqh;" />
+              <div style="font-weight:800;font-size:1.55cqh;margin-top:0.6cqh;">Desk Lamp • $24 (+$11)</div>
+            </div>
+            <div class="iphone-homebar"></div>
+          </div>
         </div>
       </div>
 
@@ -1553,7 +1868,7 @@
                   <div class="ai-tag-row">AI: #clothes #sport</div>
                 </div>
                 <div class="app-card" id="cardBackpack">
-                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c27ff?auto=format&fit=crop&w=400&q=80" alt="Campus Backpack" /></div>
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" alt="Campus Backpack" /></div>
                   <div class="app-card-title">Campus Backpack</div>
                   <div class="app-card-meta">
                     <span class="badge-cond">Good</span>
@@ -2072,16 +2387,22 @@
         prog.style.width = pct + '%';
       };
 
-      setScene('tScene1', 10);
-      trailerTimers.push(setTimeout(() => prog.style.width = '20%', 4500));
-      trailerTimers.push(setTimeout(() => setScene('tScene2', 30), 9000));
-      trailerTimers.push(setTimeout(() => prog.style.width = '40%', 13500));
-      trailerTimers.push(setTimeout(() => setScene('tScene3', 55), 18000));
-      trailerTimers.push(setTimeout(() => prog.style.width = '65%', 22500));
-      trailerTimers.push(setTimeout(() => setScene('tScene4', 75), 27000));
-      trailerTimers.push(setTimeout(() => prog.style.width = '85%', 31500));
-      trailerTimers.push(setTimeout(() => setScene('tScene5', 92), 36000));
-      trailerTimers.push(setTimeout(() => prog.style.width = '100%', 43500));
+      // Check optional ?scene=N preview flag for screenshot QA
+      const params = new URLSearchParams(window.location.search);
+      const previewScene = parseInt(params.get('scene'), 10);
+      if (previewScene >= 1 && previewScene <= 7) {
+        setScene('tScene' + previewScene, Math.round((previewScene / 7) * 100));
+        return;
+      }
+
+      setScene('tScene1', 8);
+      trailerTimers.push(setTimeout(() => setScene('tScene2', 22), 6500));
+      trailerTimers.push(setTimeout(() => setScene('tScene3', 38), 13000));
+      trailerTimers.push(setTimeout(() => setScene('tScene4', 54), 19500));
+      trailerTimers.push(setTimeout(() => setScene('tScene5', 70), 26000));
+      trailerTimers.push(setTimeout(() => setScene('tScene6', 84), 32500));
+      trailerTimers.push(setTimeout(() => setScene('tScene7', 96), 39000));
+      trailerTimers.push(setTimeout(() => prog.style.width = '100%', 44200));
       trailerTimers.push(setTimeout(() => {
         stopTrailer();
         goToSlide(2);
@@ -2090,7 +2411,13 @@
 
     // Auto-start trailer visuals immediately when opening index.html
     window.addEventListener('DOMContentLoaded', () => {
-      startTrailer(false);
+      const params = new URLSearchParams(window.location.search);
+      const slideParam = parseInt(params.get('slide'), 10);
+      if (slideParam >= 1 && slideParam <= totalSlides) {
+        goToSlide(slideParam);
+      } else {
+        startTrailer(false);
+      }
     });
 
     function nextSlide() { goToSlide(currentSlide + 1); }
