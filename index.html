@@ -152,37 +152,25 @@
 
     .emergency-card {
       background: var(--white);
-      border-radius: 18px;
-      max-width: 680px;
-      width: 100%;
-      padding: 28px 32px;
+      border-radius: 20px;
+      max-width: 880px;
+      width: 92%;
+      padding: 40px 48px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       border-top: 6px solid var(--emerald);
       position: relative;
     }
 
-    .emergency-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--emerald);
-      background: rgba(0, 179, 126, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     .emergency-card h3 {
-      font-size: 22px;
+      font-size: 26px;
       color: var(--navy);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      padding-right: 36px;
     }
 
     .emergency-card p {
-      font-size: 16px;
-      line-height: 1.68;
+      font-size: 19px;
+      line-height: 1.75;
       color: #1e293b;
       user-select: text;
     }
@@ -480,32 +468,95 @@
     .app-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 10px;
     }
 
     .app-card {
       background: var(--white);
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 8px;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .app-card.selected {
       border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(0, 179, 126, 0.22);
+      box-shadow: 0 0 0 3px rgba(0, 179, 126, 0.25);
       transform: translateY(-2px);
     }
 
     .app-card-img {
-      height: 84px;
-      border-radius: 8px;
+      height: 68px;
+      border-radius: 7px;
       background: #f1f5f9;
-      display: flex;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .app-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Login Screen inside Desktop Frame */
+    .login-screen {
+      position: absolute;
+      inset: 34px 0 0 0;
+      background: linear-gradient(135deg, #0a1d37 0%, #132c4e 100%);
+      z-index: 25;
+      display: none;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      margin-bottom: 8px;
+    }
+
+    .login-screen.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .login-card {
+      background: var(--white);
+      width: 360px;
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .login-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .login-input {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #0f172a;
     }
 
     .app-card-title {
@@ -793,12 +844,37 @@
           <span class="chrome-dot" style="background:#ef4444;"></span>
           <span class="chrome-dot" style="background:#f59e0b;"></span>
           <span class="chrome-dot" style="background:#10b981;"></span>
-          <div class="chrome-url">https://app.honestcommerce.com/marketplace</div>
+          <div class="chrome-url" id="chromeUrl">https://app.honestcommerce.com/login</div>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+        <div class="login-screen active" id="demoLoginScreen">
+          <div class="login-card">
+            <div class="login-brand">
+              <img src="slides/logo.png" alt="Honest Commerce Logo" />
+              <div>
+                <div style="font-size:18px;font-weight:800;color:var(--navy);">Honest Commerce</div>
+                <div style="font-size:11px;color:#64748b;">Verified Second-Hand Marketplace</div>
+              </div>
+            </div>
+            <div class="login-field">
+              <span>University / Personal Email</span>
+              <div class="login-input">valeria.leon@ucab.edu.ve</div>
+            </div>
+            <div class="login-field">
+              <span>Password</span>
+              <div class="login-input">••••••••••••</div>
+            </div>
+            <button class="app-primary-btn highlight" id="btnLoginSubmit" style="width:100%;padding:10px;margin-top:4px;">Sign In to Marketplace</button>
+          </div>
         </div>
 
         <div class="app-shell">
           <aside class="app-sidebar">
-            <div class="app-brand">🛍️ Honest Commerce</div>
+            <div class="app-brand">
+              <img src="slides/logo.png" alt="Logo" style="width:28px;height:28px;border-radius:7px;background:#fff;" />
+              <span>Honest Commerce</span>
+            </div>
             <div class="app-nav-item active">🏠 Marketplace</div>
             <div class="app-nav-item">⭐ Favorites</div>
             <div class="app-nav-item">🔄 My Trades</div>
@@ -815,7 +891,7 @@
             </div>
 
             <div class="app-chips">
-              <span class="app-chip active" id="chipAll">All</span>
+              <span class="app-chip active" id="chipAll">All (8)</span>
               <span class="app-chip" id="chipClothes">Clothes</span>
               <span class="app-chip" id="chipFurniture">Furniture</span>
               <span class="app-chip" id="chipTech">Electronics</span>
@@ -823,52 +899,88 @@
 
             <div class="app-grid">
               <div class="app-card" id="cardBike">
-                <div class="app-card-img">🚲</div>
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=400&q=80" alt="City Bicycle" /></div>
                 <div class="app-card-title">City Bicycle</div>
                 <div class="app-card-meta">
                   <span class="badge-cond">Good</span>
                   <span class="app-price">$85</span>
                 </div>
-                <div class="ai-tag-row">AI Tags: #commute #sport</div>
+                <div class="ai-tag-row">AI: #commute #sport</div>
               </div>
               <div class="app-card" id="cardLamp">
-                <div class="app-card-img">💡</div>
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80" alt="Desk Lamp" /></div>
                 <div class="app-card-title">Desk Lamp</div>
                 <div class="app-card-meta">
                   <span class="badge-cond">Normal</span>
                   <span class="app-price">$24</span>
                 </div>
-                <div class="ai-tag-row">AI Tags: #study #lighting</div>
+                <div class="ai-tag-row">AI: #study #lighting</div>
               </div>
               <div class="app-card" id="cardHeadphones">
-                <div class="app-card-img">🎧</div>
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Headphones" /></div>
                 <div class="app-card-title">Wireless Headphones</div>
                 <div class="app-card-meta">
                   <span class="badge-cond">Good</span>
                   <span class="app-price">$35</span>
                 </div>
-                <div class="ai-tag-row">AI Tags: #audio #tech</div>
+                <div class="ai-tag-row">AI: #audio #tech</div>
               </div>
-              <div class="app-card" id="cardBook" style="opacity:0.45;">
-                <div class="app-card-img">📚</div>
+              <div class="app-card" id="cardBook">
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Calculus Textbook" /></div>
                 <div class="app-card-title">Calculus Textbook</div>
                 <div class="app-card-meta">
                   <span class="badge-cond">Good</span>
                   <span class="app-price">$18</span>
                 </div>
-                <div class="ai-tag-row">AI Tags: #academic #ucab</div>
+                <div class="ai-tag-row">AI: #academic #ucab</div>
+              </div>
+              <div class="app-card" id="cardJacket">
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=400&q=80" alt="Denim Jacket" /></div>
+                <div class="app-card-title">Denim Jacket</div>
+                <div class="app-card-meta">
+                  <span class="badge-cond">Good</span>
+                  <span class="app-price">$28</span>
+                </div>
+                <div class="ai-tag-row">AI: #clothes #denim</div>
+              </div>
+              <div class="app-card" id="cardChair">
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=400&q=80" alt="Wooden Study Chair" /></div>
+                <div class="app-card-title">Study Chair</div>
+                <div class="app-card-meta">
+                  <span class="badge-cond">Normal</span>
+                  <span class="app-price">$45</span>
+                </div>
+                <div class="ai-tag-row">AI: #furniture #home</div>
+              </div>
+              <div class="app-card" id="cardKeyboard">
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Mechanical Keyboard" /></div>
+                <div class="app-card-title">Mechanical Keyboard</div>
+                <div class="app-card-meta">
+                  <span class="badge-cond">Good</span>
+                  <span class="app-price">$42</span>
+                </div>
+                <div class="ai-tag-row">AI: #tech #setup</div>
+              </div>
+              <div class="app-card" id="cardWatch">
+                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Smartwatch" /></div>
+                <div class="app-card-title">Smartwatch S7</div>
+                <div class="app-card-meta">
+                  <span class="badge-cond">Good</span>
+                  <span class="app-price">$95</span>
+                </div>
+                <div class="ai-tag-row">AI: #wearable #tech</div>
               </div>
             </div>
 
             <!-- MODAL 1: AI VERIFICATION -->
             <div class="demo-modal" id="modalAI">
               <div class="demo-modal-head">
-                <h4>🤖 Step 2: AI Condition Check &amp; Auto-Tagging</h4>
+                <h4>🤖 Step 3: AI Condition Check &amp; Auto-Tagging</h4>
                 <span class="badge-cond" id="aiStatusBadge">Scanning photo...</span>
               </div>
               <div class="ai-scan-box">
                 <div class="scan-preview">
-                  ⌨️
+                  <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Keyboard" style="width:100%;height:100%;object-fit:cover;" />
                   <div class="scan-line"></div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
@@ -886,18 +998,18 @@
             <!-- MODAL 2: FLEXIBLE TRADING -->
             <div class="demo-modal" id="modalTrade">
               <div class="demo-modal-head">
-                <h4>🔄 Step 3: Flexible Trade + Price Difference</h4>
+                <h4>🔄 Step 4: Flexible Trade + Price Difference</h4>
                 <span class="badge-cond">Direct Swap</span>
               </div>
               <div class="trade-box">
                 <div class="trade-item-box">
-                  <div style="font-size:30px;">🎧</div>
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=240&q=80" alt="Headphones" style="width:72px;height:52px;object-fit:cover;border-radius:8px;margin-bottom:6px;" />
                   <div style="font-weight:700;font-size:13px;">Your Item: Headphones</div>
                   <div style="color:var(--emerald);font-weight:800;">$35</div>
                 </div>
                 <div style="font-size:22px;font-weight:800;color:var(--navy);">⇄</div>
                 <div class="trade-item-box">
-                  <div style="font-size:30px;">💡</div>
+                  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=240&q=80" alt="Desk Lamp" style="width:72px;height:52px;object-fit:cover;border-radius:8px;margin-bottom:6px;" />
                   <div style="font-weight:700;font-size:13px;">Target: Desk Lamp</div>
                   <div style="color:var(--emerald);font-weight:800;">$24</div>
                 </div>
@@ -913,15 +1025,15 @@
             <!-- MODAL 3: LIVE VIDEO VERIFICATION -->
             <div class="demo-modal" id="modalVideo">
               <div class="demo-modal-head">
-                <h4>📹 Step 4: Mandatory Live Video Verification</h4>
+                <h4>📹 Step 5: Mandatory Live Video Verification</h4>
                 <span class="badge-cond" id="videoStatusBadge">● Live Call Connected</span>
               </div>
               <div class="video-box">
                 <div class="video-feed">
-                  <div style="font-size:48px;margin-bottom:8px;">💡</div>
+                  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80" alt="Live Desk Lamp" style="width:120px;height:86px;object-fit:cover;border-radius:10px;margin-bottom:8px;border:2px solid rgba(255,255,255,0.25);" />
                   <div style="font-size:13px;font-weight:600;">Trader showing Desk Lamp working live</div>
                   <div style="font-size:11px;color:#94a3b8;margin-top:4px;">00:18 • HD Stream Verified</div>
-                  <div class="video-pip">🎧</div>
+                  <div class="video-pip" style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=160&q=80" alt="Headphones" style="width:100%;height:100%;object-fit:cover;" /></div>
                 </div>
                 <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
                   <div class="policy-note">
@@ -947,7 +1059,6 @@
     <div class="emergency-overlay" id="emergencyOverlay" onclick="closeEmergency()">
       <div class="emergency-card" onclick="event.stopPropagation()">
         <button class="emergency-close" onclick="closeEmergency()">×</button>
-        <span class="emergency-badge">Emergency Speaker Note</span>
         <h3 id="emTitle">Title</h3>
         <p id="emBody">Body</p>
       </div>
@@ -1085,7 +1196,9 @@
     }
 
     function resetDemoUI() {
-      document.getElementById('demoStepLabel').textContent = 'Step 1: Browsing Verified Marketplace';
+      document.getElementById('demoStepLabel').textContent = 'Step 1: User Login';
+      document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/login';
+      document.getElementById('demoLoginScreen').classList.add('active');
       document.getElementById('demoSearch').textContent = 'Search verified items...';
       document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
       document.getElementById('chipAll').classList.add('active');
@@ -1139,50 +1252,64 @@
         }, ms));
       };
 
-      schedule(400, () => moveCursorToEl('chipTech', true));
-      schedule(1250, () => {
+      // Step 1: Login
+      schedule(450, () => moveCursorToEl('btnLoginSubmit', true));
+      schedule(1350, () => {
+        document.getElementById('demoLoginScreen').classList.remove('active');
+        document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/marketplace';
+        document.getElementById('demoStepLabel').textContent = 'Step 2: Browsing Verified Catalog';
+      });
+
+      // Step 2: Filter Electronics
+      schedule(2100, () => moveCursorToEl('chipTech', true));
+      schedule(2950, () => {
         document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
         document.getElementById('chipTech').classList.add('active');
         document.getElementById('cardHeadphones').classList.add('selected');
+        document.getElementById('cardKeyboard').classList.add('selected');
+        document.getElementById('cardWatch').classList.add('selected');
       });
 
-      schedule(2400, () => moveCursorToEl('btnSellItem', true));
-      schedule(3250, () => {
-        document.getElementById('demoStepLabel').textContent = 'Step 2: AI Verification & Auto-Tagging';
+      // Step 3: AI Verification
+      schedule(4100, () => moveCursorToEl('btnSellItem', true));
+      schedule(4950, () => {
+        document.getElementById('demoStepLabel').textContent = 'Step 3: AI Verification & Auto-Tagging';
         document.getElementById('modalAI').classList.add('active');
       });
-      schedule(4700, () => {
+      schedule(6400, () => {
         document.getElementById('aiStatusBadge').textContent = '✓ Condition: Good';
         document.getElementById('aiCondResult').textContent = 'Good (Approved for Listing)';
         document.getElementById('aiTagsResult').textContent = '#keyboard #electronics #good-condition';
       });
-      schedule(5800, () => moveCursorToEl('btnPublishAI', true));
+      schedule(7500, () => moveCursorToEl('btnPublishAI', true));
 
-      schedule(6700, () => {
+      // Step 4: Flexible Trade
+      schedule(8400, () => {
         document.getElementById('modalAI').classList.remove('active');
-        document.getElementById('demoStepLabel').textContent = 'Step 3: Flexible Trading + Cash Difference';
+        document.getElementById('demoStepLabel').textContent = 'Step 4: Flexible Trading + Cash Difference';
         moveCursorToEl('cardLamp', true);
       });
-      schedule(7600, () => {
+      schedule(9300, () => {
         document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
         document.getElementById('cardLamp').classList.add('selected');
         document.getElementById('modalTrade').classList.add('active');
       });
 
-      schedule(9600, () => moveCursorToEl('btnStartVideo', true));
-      schedule(10500, () => {
+      // Step 5: Live Video Verification
+      schedule(11300, () => moveCursorToEl('btnStartVideo', true));
+      schedule(12200, () => {
         document.getElementById('modalTrade').classList.remove('active');
-        document.getElementById('demoStepLabel').textContent = 'Step 4: Mandatory Live Video Verification';
+        document.getElementById('demoStepLabel').textContent = 'Step 5: Mandatory Live Video Verification';
         document.getElementById('modalVideo').classList.add('active');
       });
 
-      schedule(12700, () => moveCursorToEl('btnConfirmTrade', true));
-      schedule(13600, () => {
+      schedule(14400, () => moveCursorToEl('btnConfirmTrade', true));
+      schedule(15300, () => {
         document.getElementById('videoStatusBadge').textContent = '✅ Trade Confirmed!';
         document.getElementById('btnConfirmTrade').textContent = '🎉 Trade Completed Safely!';
       });
 
-      schedule(16200, () => runDemoSequence());
+      schedule(17800, () => runDemoSequence());
     }
 
     function startDemoLoop() {
