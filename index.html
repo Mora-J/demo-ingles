@@ -1655,6 +1655,10 @@
       </div>
 
       <div class="trailer-progress" id="trailerProgress"></div>
+      <audio id="trailerAudio" preload="auto" loop>
+        <source src="slides/trailer-music.mp3" type="audio/mpeg" />
+        <source src="slides/trailer-music.ogg" type="audio/ogg" />
+      </audio>
     </section>
 
     <!-- SLIDE 2: TITLE -->
@@ -2270,93 +2274,106 @@
       }
     }
 
-    /* ==================== APP TRAILER + ROYALTY-FREE SYNTH SOUNDTRACK ==================== */
+    /* ==================== APP TRAILER + REAL ROYALTY-FREE MUSIC ==================== */
+    /* Music: "Technology Background Music" by Raspberrymusic (Wikimedia Commons, CC BY 3.0) */
     let trailerTimers = [];
-    let trailerAudioCtx = null;
-    let trailerMusicTimer = null;
+    let trailerFadeTimer = null;
     let trailerMuted = false;
 
-    function playNote(freq, duration, type = 'sine', vol = 0.08, delay = 0) {
-      if (!trailerAudioCtx || trailerMuted) return;
-      const now = trailerAudioCtx.currentTime + delay;
-      const osc = trailerAudioCtx.createOscillator();
-      const gain = trailerAudioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
-      gain.connect(trailerAudioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
+    function getTrailerAudio() {
+      return document.getElementById('trailerAudio');
     }
 
-    function playKick(delay = 0) {
-      if (!trailerAudioCtx || trailerMuted) return;
-      const now = trailerAudioCtx.currentTime + delay;
-      const osc = trailerAudioCtx.createOscillator();
-      const gain = trailerAudioCtx.createGain();
-      osc.frequency.setValueAtTime(135, now);
-      osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(gain);
-      gain.connect(trailerAudioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.18);
+    function updateMuteBtnUI(isPlaying) {
+      const btn = document.getElementById('trailerMuteBtn');
+      if (!btn) return;
+      if (trailerMuted) {
+        btn.textContent = '🔇 Music: Off';
+      } else if (isPlaying) {
+        btn.textContent = '🔊 Music: On';
+      } else {
+        btn.textContent = '🔊 Play Music';
+      }
     }
 
     function startTrailerMusic() {
-      stopTrailerMusic();
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      trailerAudioCtx = new AudioCtx();
-      // Upbeat modern tech-trailer progression (Am - F - C - G)
-      const chords = [
-        [220, 261.63, 329.63, 440],
-        [174.61, 220, 261.63, 349.23],
-        [261.63, 329.63, 392, 523.25],
-        [196, 246.94, 293.66, 392]
-      ];
-      let step = 0;
-      const tick = () => {
-        const chord = chords[Math.floor(step / 4) % chords.length];
-        const beat = step % 4;
-        if (beat === 0) {
-          playNote(chord[0] / 2, 1.3, 'triangle', 0.09);
-          playNote(chord[1], 1.2, 'sine', 0.045);
-          playNote(chord[2], 1.2, 'sine', 0.045);
+      const audio = getTrailerAudio();
+      if (!audio) return;
+      if (trailerFadeTimer) {
+        clearInterval(trailerFadeTimer);
+        trailerFadeTimer = null;
+      }
+      audio.currentTime = 0;
+      audio.volume = 0.65;
+      audio.muted = trailerMuted;
+      if (trailerMuted) {
+        updateMuteBtnUI(false);
+        return;
+      }
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => updateMuteBtnUI(true)).catch(() => {
+          updateMuteBtnUI(false);
+          // Unlock audio on first user click anywhere on Slide 1
+          const unlock = () => {
+            if (currentSlide === 1 && !trailerMuted) {
+              audio.volume = 0.65;
+              audio.play().then(() => updateMuteBtnUI(true)).catch(() => {});
+            }
+            document.removeEventListener('click', unlock);
+          };
+          document.addEventListener('click', unlock, { once: true });
+        });
+      }
+    }
+
+    function fadeOutTrailerMusic() {
+      const audio = getTrailerAudio();
+      if (!audio || audio.paused) return;
+      if (trailerFadeTimer) clearInterval(trailerFadeTimer);
+      trailerFadeTimer = setInterval(() => {
+        if (audio.volume > 0.08) {
+          audio.volume = Math.max(0, audio.volume - 0.08);
+        } else {
+          clearInterval(trailerFadeTimer);
+          trailerFadeTimer = null;
+          audio.pause();
+          audio.currentTime = 0;
+          audio.volume = 0.65;
         }
-        playKick(0);
-        playNote(chord[beat % chord.length] * 2, 0.24, 'sine', 0.055, 0.02);
-        playNote(chord[(beat + 1) % chord.length] * 2, 0.2, 'triangle', 0.035, 0.18);
-        step++;
-      };
-      tick();
-      trailerMusicTimer = setInterval(tick, 380);
+      }, 150);
     }
 
     function stopTrailerMusic() {
-      if (trailerMusicTimer) {
-        clearInterval(trailerMusicTimer);
-        trailerMusicTimer = null;
+      if (trailerFadeTimer) {
+        clearInterval(trailerFadeTimer);
+        trailerFadeTimer = null;
       }
-      if (trailerAudioCtx) {
-        trailerAudioCtx.close().catch(() => {});
-        trailerAudioCtx = null;
+      const audio = getTrailerAudio();
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = 0.65;
       }
     }
 
     function toggleTrailerMute() {
-      if (!trailerAudioCtx && !trailerMuted) {
-        startTrailerMusic();
-        document.getElementById('trailerMuteBtn').textContent = '🔊 Music: On';
+      const audio = getTrailerAudio();
+      if (!audio) return;
+      if (audio.paused && !trailerMuted) {
+        audio.muted = false;
+        audio.volume = 0.65;
+        audio.play().then(() => updateMuteBtnUI(true)).catch(() => {});
         return;
       }
       trailerMuted = !trailerMuted;
-      if (!trailerMuted && !trailerAudioCtx) startTrailerMusic();
-      document.getElementById('trailerMuteBtn').textContent = trailerMuted ? '🔇 Music: Off' : '🔊 Music: On';
+      audio.muted = trailerMuted;
+      if (!trailerMuted && audio.paused) {
+        audio.volume = 0.65;
+        audio.play().then(() => updateMuteBtnUI(true)).catch(() => {});
+      } else {
+        updateMuteBtnUI(!audio.paused);
+      }
     }
 
     function stopTrailer() {
@@ -2377,7 +2394,9 @@
       stopTrailer();
       if (withMusic) {
         startTrailerMusic();
-        document.getElementById('trailerMuteBtn').textContent = trailerMuted ? '🔇 Music: Off' : '🔊 Music: On';
+      } else {
+        // Attempt autoplay; falls back gracefully until first user click
+        startTrailerMusic();
       }
 
       const prog = document.getElementById('trailerProgress');
@@ -2402,7 +2421,10 @@
       trailerTimers.push(setTimeout(() => setScene('tScene5', 70), 26000));
       trailerTimers.push(setTimeout(() => setScene('tScene6', 84), 32500));
       trailerTimers.push(setTimeout(() => setScene('tScene7', 96), 39000));
-      trailerTimers.push(setTimeout(() => prog.style.width = '100%', 44200));
+      trailerTimers.push(setTimeout(() => {
+        prog.style.width = '100%';
+        fadeOutTrailerMusic();
+      }, 43200));
       trailerTimers.push(setTimeout(() => {
         stopTrailer();
         goToSlide(2);
