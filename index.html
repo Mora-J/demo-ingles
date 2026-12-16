@@ -152,85 +152,105 @@
 
     .emergency-card {
       background: var(--white);
-      border-radius: 22px;
-      max-width: 920px;
-      width: 94%;
-      padding: 36px 44px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
-      border-top: 7px solid var(--emerald);
+      border-radius: 24px;
+      width: 78%;
+      height: 76%;
+      padding: 44px 52px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      border-top: 8px solid var(--emerald);
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto;
     }
 
     .em-header {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding-right: 40px;
+      gap: 18px;
+      padding-right: 48px;
     }
 
     .em-icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
       background: rgba(0, 179, 126, 0.12);
+      color: var(--emerald);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
       flex-shrink: 0;
     }
 
+    .em-icon-box svg {
+      width: 34px;
+      height: 34px;
+    }
+
     .emergency-card h3 {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 800;
       color: var(--navy);
       margin: 0;
+      line-height: 1.2;
     }
 
     .emergency-card p {
-      font-size: 18px;
-      line-height: 1.7;
+      font-size: 20px;
+      line-height: 1.68;
       color: #1e293b;
       user-select: text;
       background: #f8fafc;
-      padding: 16px 20px;
-      border-radius: 12px;
-      border-left: 4px solid var(--navy);
+      padding: 22px 26px;
+      border-radius: 14px;
+      border-left: 5px solid var(--navy);
     }
 
     .em-bullets {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 4px;
+      gap: 18px;
     }
 
     .em-bullet-card {
       background: #f1f5f9;
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       border: 1px solid #e2e8f0;
     }
 
     .em-bullet-icon {
-      font-size: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .em-bullet-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
     .em-bullet-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--navy);
     }
 
     .em-bullet-text {
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 14.5px;
+      line-height: 1.5;
       color: #475569;
     }
 
@@ -942,10 +962,10 @@
               <img src="slides/logo.png" alt="Logo" style="width:28px;height:28px;border-radius:7px;background:#fff;" />
               <span>Honest Commerce</span>
             </div>
-            <div class="app-nav-item active">🏠 Marketplace</div>
-            <div class="app-nav-item">⭐ Favorites</div>
-            <div class="app-nav-item">🔄 My Trades</div>
-            <div class="app-nav-item">📹 Live Video Check</div>
+            <div class="app-nav-item active" id="navMarket">🏠 Marketplace</div>
+            <div class="app-nav-item" id="navFav">⭐ Profile &amp; Favorites</div>
+            <div class="app-nav-item" id="navTrades">🔄 My Trades</div>
+            <div class="app-nav-item" id="navCalls">📹 Live Video Check</div>
             <div style="margin-top:auto;font-size:11px;color:#94a3b8;border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;">
               👤 User: Valeria L.<br />📍 Local Region Only
             </div>
@@ -1077,6 +1097,51 @@
               </div>
             </div>
 
+            <!-- MODAL 0: USER PROFILE & FAVORITES -->
+            <div class="demo-modal" id="modalProfile">
+              <div class="demo-modal-head">
+                <h4>⭐ User Profile &amp; Preferred Categories</h4>
+                <span class="badge-cond">Personalized Feed</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:12px 16px;border-radius:12px;border:1px solid #e2e8f0;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">VL</div>
+                  <div>
+                    <div style="font-weight:800;font-size:14px;color:var(--navy);">Valeria Leon • Verified Member</div>
+                    <div style="font-size:12px;color:#64748b;">Preferred Categories: <strong>Electronics</strong>, <strong>Academic</strong>, <strong>Clothes</strong></div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <span class="app-chip active">Electronics ✓</span>
+                  <span class="app-chip active">Academic ✓</span>
+                  <span class="app-chip active">Clothes ✓</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px;">Saved Favorites Matching Your Profile:</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                  <div class="app-card selected">
+                    <div class="app-card-img" style="height:82px;"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones" /></div>
+                    <div class="app-card-title">Wireless Headphones</div>
+                    <div class="app-card-meta"><span class="badge-cond">Good</span><span class="app-price">$35</span></div>
+                  </div>
+                  <div class="app-card selected">
+                    <div class="app-card-img" style="height:82px;"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Textbook" /></div>
+                    <div class="app-card-title">Calculus Textbook</div>
+                    <div class="app-card-meta"><span class="badge-cond">Good</span><span class="app-price">$18</span></div>
+                  </div>
+                  <div class="app-card selected">
+                    <div class="app-card-img" style="height:82px;"><img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=400&q=80" alt="Jacket" /></div>
+                    <div class="app-card-title">Denim Jacket</div>
+                    <div class="app-card-meta"><span class="badge-cond">Good</span><span class="app-price">$28</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button class="app-primary-btn highlight" id="btnBackToMarket">Browse Full Marketplace →</button>
+              </div>
+            </div>
+
             <!-- MODAL 1: AI VERIFICATION -->
             <div class="demo-modal" id="modalAI">
               <div class="demo-modal-head">
@@ -1165,7 +1230,7 @@
       <div class="emergency-card" onclick="event.stopPropagation()">
         <button class="emergency-close" onclick="closeEmergency()">×</button>
         <div class="em-header">
-          <div class="em-icon-box" id="emIcon">💡</div>
+          <div class="em-icon-box" id="emIcon"></div>
           <h3 id="emTitle">Title</h3>
         </div>
         <p id="emBody">Body</p>
@@ -1185,155 +1250,181 @@
     const totalSlides = 9;
     let currentSlide = 1;
 
+    const svgIcons = {
+      bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+      target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+      cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
+      video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+      dollar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      smartphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+      camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      mapPin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      xCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+    };
+
     const emergencyNotes = {
       cover: {
-        icon: "🛍️",
+        icon: "bag",
         title: "Project Overview — Honest Commerce App",
         body: "Honest Commerce App is a mobile and desktop platform created to help everyday consumers buy, sell, and trade quality second-hand goods safely. Instead of letting useful products sit idle at home or risking unreliable social media posts, users can monetize or exchange their items through artificial intelligence verification and live video confirmation.",
         bullets: [
-          { icon: "🎯", title: "Core Goal", text: "Turn idle household goods into cash or direct trades." },
-          { icon: "🤖", title: "AI-Powered Trust", text: "Automatic quality check and smart tag generation." },
-          { icon: "📹", title: "Live Confirmation", text: "Video verification before completing any trade." }
+          { icon: "target", title: "Core Goal", text: "Turn idle household goods into cash or direct trades." },
+          { icon: "cpu", title: "AI-Powered Trust", text: "Automatic quality check and smart tag generation." },
+          { icon: "video", title: "Live Confirmation", text: "Video verification before completing any trade." }
         ]
       },
       problem: {
-        icon: "🏠",
+        icon: "home",
         title: "Why This Is a Real Economic Problem",
         body: "Many households accumulate clothing, furniture, electronics, and domestic goods that lose value over time simply because nobody uses them. Even when these items are made with good materials and still work properly, people often lack a trustworthy place to sell or exchange them. At the same time, inflation and high retail prices make buying brand-new products difficult for many consumers.",
         bullets: [
-          { icon: "📦", title: "Idle Value", text: "Quality items lose value sitting unused in closets." },
-          { icon: "💸", title: "High Retail Cost", text: "New products are increasingly unaffordable." },
-          { icon: "❓", title: "No Reliable Space", text: "Consumers lack a trusted second-hand platform." }
+          { icon: "box", title: "Idle Value", text: "Quality items lose value sitting unused in closets." },
+          { icon: "dollar", title: "High Retail Cost", text: "New products are increasingly unaffordable." },
+          { icon: "alert", title: "No Reliable Space", text: "Consumers lack a trusted second-hand platform." }
         ]
       },
       solutions: {
-        icon: "🔍",
+        icon: "search",
         title: "Why Traditional Alternatives Fall Short",
         body: "Currently, people try informal options like asking friends about stores with good prices, which has a very limited reach, or searching social media promotions, which is disorganized, time-consuming, and risky because there is no quality verification. Our mobile platform solves both issues by centralizing trustworthy listings in one dedicated space.",
         bullets: [
-          { icon: "🗣️", title: "Word of Mouth", text: "Depends on personal contacts; very small reach." },
-          { icon: "📱", title: "Social Media", text: "Disorganized, slow, and lacks quality control." },
-          { icon: "✅", title: "Dedicated App", text: "Centralized, verified, and built for safe exchanges." }
+          { icon: "users", title: "Word of Mouth", text: "Depends on personal contacts; very small reach." },
+          { icon: "smartphone", title: "Social Media", text: "Disorganized, slow, and lacks quality control." },
+          { icon: "check", title: "Dedicated App", text: "Centralized, verified, and built for safe exchanges." }
         ]
       },
       definitive: {
-        icon: "🚀",
+        icon: "target",
         title: "The Definitive Solution",
         body: "By creating a dedicated platform focused exclusively on second-hand goods in good condition, users save time and money. They can sell unused belongings to generate extra income or trade them directly with other owners, turning household clutter into practical financial flexibility.",
         bullets: [
-          { icon: "💰", title: "Extra Income", text: "Sell quality items you no longer use." },
-          { icon: "🔄", title: "Direct Swaps", text: "Trade items instead of paying full retail price." },
-          { icon: "⏱️", title: "Time Saved", text: "Find verified matches in minutes." }
+          { icon: "dollar", title: "Extra Income", text: "Sell quality items you no longer use." },
+          { icon: "repeat", title: "Direct Swaps", text: "Trade items instead of paying full retail price." },
+          { icon: "clock", title: "Time Saved", text: "Find verified matches in minutes." }
         ]
       },
       features: {
-        icon: "⚙️",
+        icon: "star",
         title: "Core Features & Advantages",
         body: "The application is designed around trust and personalization. Users create profiles, save favorite categories, and browse verified listings filtered by condition, supported by artificial intelligence tagging and flexible direct trading.",
         bullets: [
-          { icon: "👤", title: "Personalization", text: "Profiles and favorite categories tailor your feed." },
-          { icon: "🛡️", title: "Quality Filter", text: "Only 'Good' or 'Normal' condition items allowed." },
-          { icon: "🤝", title: "Smart Matching", text: "AI tags connect buyers and traders faster." }
+          { icon: "users", title: "Personalization", text: "Profiles and favorite categories tailor your feed." },
+          { icon: "shield", title: "Quality Filter", text: "Only 'Good' or 'Normal' condition items allowed." },
+          { icon: "tag", title: "Smart Matching", text: "AI tags connect buyers and traders faster." }
         ]
       },
       condition: {
-        icon: "🛡️",
+        icon: "shield",
         title: "Strict Condition Classification",
         body: "Every uploaded product is classified strictly as 'Good' or 'Normal' condition. Severely damaged items are automatically rejected because allowing poor-quality products would quickly destroy user trust on the platform.",
         bullets: [
-          { icon: "🟢", title: "Good Condition", text: "Clean, fully functional, minimal wear." },
-          { icon: "🟡", title: "Normal Condition", text: "Visible signs of use, still works properly." },
-          { icon: "🚫", title: "Rejected Items", text: "Broken or severely damaged goods are blocked." }
+          { icon: "check", title: "Good Condition", text: "Clean, fully functional, minimal wear." },
+          { icon: "alert", title: "Normal Condition", text: "Visible signs of use, still works properly." },
+          { icon: "xCircle", title: "Rejected Items", text: "Broken or severely damaged goods are blocked." }
         ]
       },
       ai: {
-        icon: "🤖",
+        icon: "cpu",
         title: "AI Verification & Auto-Tagging",
         body: "Artificial intelligence inspects uploaded photos to confirm the item's condition and automatically generates descriptive tags. This increases visibility in search results and helps buyers or traders find exact matches much faster.",
         bullets: [
-          { icon: "📸", title: "Photo Analysis", text: "Checks surface wear and overall item status." },
-          { icon: "🏷️", title: "Auto-Tagging", text: "Generates smart tags without manual effort." },
-          { icon: "🔎", title: "Higher Visibility", text: "Matches listings directly with interested users." }
+          { icon: "camera", title: "Photo Analysis", text: "Checks surface wear and overall item status." },
+          { icon: "tag", title: "Auto-Tagging", text: "Generates smart tags without manual effort." },
+          { icon: "search", title: "Higher Visibility", text: "Matches listings directly with interested users." }
         ]
       },
       trading: {
-        icon: "🔄",
+        icon: "repeat",
         title: "Flexible Trading + Price Difference",
         body: "Users do not always need to pay full cash. When two owners want to swap items of different values, they can agree to pay or receive the price difference in money, making exchanges accessible even on a tight budget.",
         bullets: [
-          { icon: "⚖️", title: "Fair Valuation", text: "Compare item values transparently." },
-          { icon: "💵", title: "Cash Difference", text: "Pay or receive only the price gap." },
-          { icon: "🤝", title: "Owner Agreement", text: "Both users confirm terms before trading." }
+          { icon: "target", title: "Fair Valuation", text: "Compare item values transparently." },
+          { icon: "dollar", title: "Cash Difference", text: "Pay or receive only the price gap." },
+          { icon: "users", title: "Owner Agreement", text: "Both users confirm terms before trading." }
         ]
       },
       limitations: {
-        icon: "📋",
+        icon: "shield",
         title: "Platform Limitations & Trust Policies",
         body: "To stay realistic and transparent, the project has clear limits: cross-border shipping is restricted because the platform is not responsible for lost international packages; verification depends on clear user photos; and because completed trades have a strict no-return policy, both users must hold a live video call before confirming any exchange.",
         bullets: [
-          { icon: "📍", title: "Regional Only", text: "No cross-border shipping due to lost packages." },
-          { icon: "📷", title: "Photo Quality", text: "Blurry photos make condition checks harder." },
-          { icon: "📹", title: "No Returns / Video", text: "Mandatory live video call before every trade." }
+          { icon: "mapPin", title: "Regional Only", text: "No cross-border shipping due to lost packages." },
+          { icon: "camera", title: "Photo Quality", text: "Blurry photos make condition checks harder." },
+          { icon: "video", title: "No Returns / Video", text: "Mandatory live video call before every trade." }
         ]
       },
       possibilities: {
-        icon: "🌱",
+        icon: "globe",
         title: "Possibilities — Future Growth & Impact",
         body: "Even though the platform has current limitations, it offers strong possibilities for future growth. First, we can partner with local delivery services to make regional shipping safer. Second, we can expand into new academic categories like university textbooks and specialized tools. Finally, wider adoption encourages reuse and reduces household waste in our communities.",
         bullets: [
-          { icon: "🚚", title: "Local Couriers", text: "Safer regional delivery through local partners." },
-          { icon: "🎓", title: "Academic Hub", text: "Textbooks and tools for university students." },
-          { icon: "♻️", title: "Circular Economy", text: "More reuse and less household waste." }
+          { icon: "truck", title: "Local Couriers", text: "Safer regional delivery through local partners." },
+          { icon: "book", title: "Academic Hub", text: "Textbooks and tools for university students." },
+          { icon: "globe", title: "Circular Economy", text: "More reuse and less household waste." }
         ]
       },
       poss_delivery: {
-        icon: "🚚",
+        icon: "truck",
         title: "Local Delivery Partnerships",
         body: "By partnering with trusted local couriers, Honest Commerce can offer tracked, door-to-door regional shipping without exposing users to the risks of international mail.",
         bullets: [
-          { icon: "📦", title: "Tracked Shipping", text: "Real-time delivery status for local orders." },
-          { icon: "🛡️", title: "Lower Risk", text: "Avoids customs delays and lost parcels." },
-          { icon: "🏙️", title: "Regional Reach", text: "Connects nearby cities safely." }
+          { icon: "box", title: "Tracked Shipping", text: "Real-time delivery status for local orders." },
+          { icon: "shield", title: "Lower Risk", text: "Avoids customs delays and lost parcels." },
+          { icon: "mapPin", title: "Regional Reach", text: "Connects nearby cities safely." }
         ]
       },
       poss_sustain: {
-        icon: "♻️",
+        icon: "globe",
         title: "Community Sustainability",
         body: "Extending the useful life of clothing, electronics, and furniture reduces unnecessary manufacturing demand and keeps functional items out of local landfills.",
         bullets: [
-          { icon: "🌍", title: "Less Waste", text: "Keeps working items out of landfills." },
-          { icon: "🔁", title: "Reuse Culture", text: "Normalizes buying and trading pre-owned goods." },
-          { icon: "⚡", title: "Resource Saving", text: "Reduces demand for brand-new production." }
+          { icon: "globe", title: "Less Waste", text: "Keeps working items out of landfills." },
+          { icon: "repeat", title: "Reuse Culture", text: "Normalizes buying and trading pre-owned goods." },
+          { icon: "check", title: "Resource Saving", text: "Reduces demand for brand-new production." }
         ]
       },
       poss_academic: {
-        icon: "🎓",
+        icon: "book",
         title: "New Academic Categories",
         body: "University students constantly need expensive textbooks, calculators, and engineering tools for just one semester. Dedicated academic categories can connect students directly on campus.",
         bullets: [
-          { icon: "📚", title: "Textbooks", text: "Affordable semester-to-semester book swaps." },
-          { icon: "📐", title: "Lab & Tech Tools", text: "Calculators, kits, and hardware for students." },
-          { icon: "🏫", title: "Campus Trust", text: "Verified student-to-student exchanges." }
+          { icon: "book", title: "Textbooks", text: "Affordable semester-to-semester book swaps." },
+          { icon: "cpu", title: "Lab & Tech Tools", text: "Calculators, kits, and hardware for students." },
+          { icon: "users", title: "Campus Trust", text: "Verified student-to-student exchanges." }
         ]
       },
       value: {
-        icon: "✨",
+        icon: "star",
         title: "Why Honest Commerce? — Turning Clutter into Opportunity",
         body: "Honest Commerce turns clutter into opportunity in three clear ways: users earn extra money from idle items at home, free up living space while upgrading to affordable goods, and save valuable time by connecting directly with verified traders instead of visiting crowded stores or endless websites.",
         bullets: [
-          { icon: "💵", title: "Earn Extra Money", text: "Monetize unused clothes, furniture, and tech." },
-          { icon: "🏡", title: "Declutter & Upgrade", text: "Free space and buy quality items for less." },
-          { icon: "⏱️", title: "Save Time", text: "Skip disorganized feeds and connect directly." }
+          { icon: "dollar", title: "Earn Extra Money", text: "Monetize unused clothes, furniture, and tech." },
+          { icon: "home", title: "Declutter & Upgrade", text: "Free space and buy quality items for less." },
+          { icon: "clock", title: "Save Time", text: "Skip disorganized feeds and connect directly." }
         ]
       },
       closing: {
-        icon: "✅",
+        icon: "check",
         title: "Closing Statement",
         body: "In conclusion, Honest Commerce App is a smart, simple, and sustainable solution that makes second-hand buying, selling, and trading safer through AI verification and live video confirmation. Buy it, sell it, trade it!",
         bullets: [
-          { icon: "🧠", title: "Smart", text: "AI condition verification and auto-tagging." },
-          { icon: "📱", title: "Simple", text: "Direct buying, selling, and flexible trading." },
-          { icon: "🌱", title: "Sustainable", text: "Extending the life of quality goods." }
+          { icon: "cpu", title: "Smart", text: "AI condition verification and auto-tagging." },
+          { icon: "smartphone", title: "Simple", text: "Direct buying, selling, and flexible trading." },
+          { icon: "globe", title: "Sustainable", text: "Extending the life of quality goods." }
         ]
       }
     };
@@ -1341,13 +1432,13 @@
     function openEmergency(key) {
       const note = emergencyNotes[key];
       if (!note) return;
-      document.getElementById('emIcon').textContent = note.icon || '💡';
+      document.getElementById('emIcon').innerHTML = svgIcons[note.icon] || svgIcons.bag;
       document.getElementById('emTitle').textContent = note.title;
       document.getElementById('emBody').textContent = note.body;
       const bulletsEl = document.getElementById('emBullets');
       bulletsEl.innerHTML = (note.bullets || []).map(b => `
         <div class="em-bullet-card">
-          <div class="em-bullet-icon">${b.icon}</div>
+          <div class="em-bullet-icon">${svgIcons[b.icon] || svgIcons.check}</div>
           <div class="em-bullet-title">${b.title}</div>
           <div class="em-bullet-text">${b.text}</div>
         </div>
@@ -1413,9 +1504,12 @@
       document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
       document.getElementById('chipAll').classList.add('active');
       document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById('modalProfile').classList.remove('active');
       document.getElementById('modalAI').classList.remove('active');
       document.getElementById('modalTrade').classList.remove('active');
       document.getElementById('modalVideo').classList.remove('active');
+      document.getElementById('navMarket').classList.add('active');
+      document.getElementById('navFav').classList.remove('active');
       document.getElementById('aiStatusBadge').textContent = 'Scanning photo...';
       document.getElementById('aiCondResult').textContent = 'Analyzing surface & keys...';
       document.getElementById('aiTagsResult').textContent = 'Generating smart tags...';
@@ -1466,21 +1560,37 @@
       schedule(1200, () => moveCursorToEl('btnLoginSubmit', true));
       schedule(2300, () => {
         document.getElementById('demoLoginScreen').classList.remove('active');
-        document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/marketplace';
-        document.getElementById('demoStepLabel').textContent = 'Step 2: Browsing Verified Catalog (12 Items)';
+        document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/profile';
+        document.getElementById('demoStepLabel').textContent = 'Step 2: User Profile & Preferred Categories';
       });
 
-      // Step 2: Browse & Scroll Catalog, then Filter Electronics (3.6s - 10.5s)
+      // Step 2: Profile & Favorites (3.6s - 9.5s)
+      schedule(3200, () => moveCursorToEl('navFav', true));
       schedule(4200, () => {
+        document.getElementById('navMarket').classList.remove('active');
+        document.getElementById('navFav').classList.add('active');
+        document.getElementById('modalProfile').classList.add('active');
+      });
+      schedule(8400, () => moveCursorToEl('btnBackToMarket', true));
+      schedule(9500, () => {
+        document.getElementById('modalProfile').classList.remove('active');
+        document.getElementById('navFav').classList.remove('active');
+        document.getElementById('navMarket').classList.add('active');
+        document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/marketplace';
+        document.getElementById('demoStepLabel').textContent = 'Step 3: Browsing Verified Catalog (12 Items)';
+      });
+
+      // Step 3: Browse & Scroll Catalog, then Filter Electronics (9.5s - 16.5s)
+      schedule(10800, () => {
         const gridWrap = document.getElementById('demoGridWrap');
         if (gridWrap) gridWrap.scrollTop = 260;
       });
-      schedule(6400, () => {
+      schedule(12800, () => {
         const gridWrap = document.getElementById('demoGridWrap');
         if (gridWrap) gridWrap.scrollTop = 0;
       });
-      schedule(7600, () => moveCursorToEl('chipTech', true));
-      schedule(8600, () => {
+      schedule(14000, () => moveCursorToEl('chipTech', true));
+      schedule(15000, () => {
         document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
         document.getElementById('chipTech').classList.add('active');
         document.getElementById('cardHeadphones').classList.add('selected');
@@ -1488,47 +1598,47 @@
         document.getElementById('cardWatch').classList.add('selected');
       });
 
-      // Step 3: AI Verification & Auto-Tagging (10.5s - 18.5s)
-      schedule(10600, () => moveCursorToEl('btnSellItem', true));
-      schedule(11600, () => {
-        document.getElementById('demoStepLabel').textContent = 'Step 3: AI Condition Check & Auto-Tagging';
+      // Step 4: AI Verification & Auto-Tagging (16.5s - 24.5s)
+      schedule(17000, () => moveCursorToEl('btnSellItem', true));
+      schedule(18000, () => {
+        document.getElementById('demoStepLabel').textContent = 'Step 4: AI Condition Check & Auto-Tagging';
         document.getElementById('modalAI').classList.add('active');
       });
-      schedule(14000, () => {
+      schedule(20500, () => {
         document.getElementById('aiStatusBadge').textContent = '✓ Condition: Good';
         document.getElementById('aiCondResult').textContent = 'Good (Approved for Listing)';
         document.getElementById('aiTagsResult').textContent = '#keyboard #electronics #good-condition';
       });
-      schedule(16800, () => moveCursorToEl('btnPublishAI', true));
+      schedule(23200, () => moveCursorToEl('btnPublishAI', true));
 
-      // Step 4: Flexible Trade + Cash Difference (18.5s - 26.5s)
-      schedule(18000, () => {
+      // Step 5: Flexible Trade + Cash Difference (24.5s - 31.5s)
+      schedule(24400, () => {
         document.getElementById('modalAI').classList.remove('active');
-        document.getElementById('demoStepLabel').textContent = 'Step 4: Flexible Trading + Cash Difference';
+        document.getElementById('demoStepLabel').textContent = 'Step 5: Flexible Trading + Cash Difference';
         moveCursorToEl('cardLamp', true);
       });
-      schedule(19100, () => {
+      schedule(25500, () => {
         document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
         document.getElementById('cardLamp').classList.add('selected');
         document.getElementById('modalTrade').classList.add('active');
       });
 
-      // Step 5: Mandatory Live Video Verification (23.5s - 34s)
-      schedule(23200, () => moveCursorToEl('btnStartVideo', true));
-      schedule(24300, () => {
+      // Step 6: Mandatory Live Video Verification (31.5s - 41s)
+      schedule(29600, () => moveCursorToEl('btnStartVideo', true));
+      schedule(30700, () => {
         document.getElementById('modalTrade').classList.remove('active');
-        document.getElementById('demoStepLabel').textContent = 'Step 5: Mandatory Live Video Verification';
+        document.getElementById('demoStepLabel').textContent = 'Step 6: Mandatory Live Video Verification';
         document.getElementById('modalVideo').classList.add('active');
       });
 
-      schedule(28500, () => moveCursorToEl('btnConfirmTrade', true));
-      schedule(29600, () => {
+      schedule(34800, () => moveCursorToEl('btnConfirmTrade', true));
+      schedule(35900, () => {
         document.getElementById('videoStatusBadge').textContent = '✅ Trade Confirmed!';
         document.getElementById('btnConfirmTrade').textContent = '🎉 Trade Completed Safely!';
       });
 
-      // Loop cleanly every 34.5s
-      schedule(34500, () => runDemoSequence());
+      // Loop cleanly every 40.5s
+      schedule(40500, () => runDemoSequence());
     }
 
     function startDemoLoop() {
