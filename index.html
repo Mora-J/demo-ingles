@@ -152,27 +152,86 @@
 
     .emergency-card {
       background: var(--white);
-      border-radius: 20px;
-      max-width: 880px;
-      width: 92%;
-      padding: 40px 48px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      border-top: 6px solid var(--emerald);
+      border-radius: 22px;
+      max-width: 920px;
+      width: 94%;
+      padding: 36px 44px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      border-top: 7px solid var(--emerald);
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .em-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-right: 40px;
+    }
+
+    .em-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(0, 179, 126, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
     }
 
     .emergency-card h3 {
       font-size: 26px;
+      font-weight: 800;
       color: var(--navy);
-      margin-bottom: 16px;
-      padding-right: 36px;
+      margin: 0;
     }
 
     .emergency-card p {
-      font-size: 19px;
-      line-height: 1.75;
+      font-size: 18px;
+      line-height: 1.7;
       color: #1e293b;
       user-select: text;
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--navy);
+    }
+
+    .em-bullets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .em-bullet-card {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .em-bullet-icon {
+      font-size: 22px;
+    }
+
+    .em-bullet-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .em-bullet-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #475569;
     }
 
     .emergency-close {
@@ -465,17 +524,25 @@
       color: var(--white);
     }
 
+    .app-grid-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      scroll-behavior: smooth;
+    }
+
     .app-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 10px;
     }
 
     .app-card {
       background: var(--white);
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 8px;
+      border-radius: 12px;
+      padding: 10px;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
@@ -486,11 +553,11 @@
     }
 
     .app-card-img {
-      height: 68px;
-      border-radius: 7px;
+      height: 122px;
+      border-radius: 8px;
       background: #f1f5f9;
       overflow: hidden;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .app-card-img img {
@@ -891,84 +958,122 @@
             </div>
 
             <div class="app-chips">
-              <span class="app-chip active" id="chipAll">All (8)</span>
+              <span class="app-chip active" id="chipAll">All (12)</span>
               <span class="app-chip" id="chipClothes">Clothes</span>
               <span class="app-chip" id="chipFurniture">Furniture</span>
               <span class="app-chip" id="chipTech">Electronics</span>
             </div>
 
-            <div class="app-grid">
-              <div class="app-card" id="cardBike">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=400&q=80" alt="City Bicycle" /></div>
-                <div class="app-card-title">City Bicycle</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$85</span>
+            <div class="app-grid-wrap" id="demoGridWrap">
+              <div class="app-grid">
+                <div class="app-card" id="cardBike">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=400&q=80" alt="City Bicycle" /></div>
+                  <div class="app-card-title">City Bicycle</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$85</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #commute #sport</div>
                 </div>
-                <div class="ai-tag-row">AI: #commute #sport</div>
-              </div>
-              <div class="app-card" id="cardLamp">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80" alt="Desk Lamp" /></div>
-                <div class="app-card-title">Desk Lamp</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Normal</span>
-                  <span class="app-price">$24</span>
+                <div class="app-card" id="cardLamp">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80" alt="Desk Lamp" /></div>
+                  <div class="app-card-title">Desk Lamp</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Normal</span>
+                    <span class="app-price">$24</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #study #lighting</div>
                 </div>
-                <div class="ai-tag-row">AI: #study #lighting</div>
-              </div>
-              <div class="app-card" id="cardHeadphones">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Headphones" /></div>
-                <div class="app-card-title">Wireless Headphones</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$35</span>
+                <div class="app-card" id="cardHeadphones">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Headphones" /></div>
+                  <div class="app-card-title">Wireless Headphones</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$35</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #audio #tech</div>
                 </div>
-                <div class="ai-tag-row">AI: #audio #tech</div>
-              </div>
-              <div class="app-card" id="cardBook">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Calculus Textbook" /></div>
-                <div class="app-card-title">Calculus Textbook</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$18</span>
+                <div class="app-card" id="cardBook">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Calculus Textbook" /></div>
+                  <div class="app-card-title">Calculus Textbook</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$18</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #academic #ucab</div>
                 </div>
-                <div class="ai-tag-row">AI: #academic #ucab</div>
-              </div>
-              <div class="app-card" id="cardJacket">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=400&q=80" alt="Denim Jacket" /></div>
-                <div class="app-card-title">Denim Jacket</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$28</span>
+                <div class="app-card" id="cardJacket">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=400&q=80" alt="Denim Jacket" /></div>
+                  <div class="app-card-title">Denim Jacket</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$28</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #clothes #denim</div>
                 </div>
-                <div class="ai-tag-row">AI: #clothes #denim</div>
-              </div>
-              <div class="app-card" id="cardChair">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=400&q=80" alt="Wooden Study Chair" /></div>
-                <div class="app-card-title">Study Chair</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Normal</span>
-                  <span class="app-price">$45</span>
+                <div class="app-card" id="cardChair">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=400&q=80" alt="Wooden Study Chair" /></div>
+                  <div class="app-card-title">Study Chair</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Normal</span>
+                    <span class="app-price">$45</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #furniture #home</div>
                 </div>
-                <div class="ai-tag-row">AI: #furniture #home</div>
-              </div>
-              <div class="app-card" id="cardKeyboard">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Mechanical Keyboard" /></div>
-                <div class="app-card-title">Mechanical Keyboard</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$42</span>
+                <div class="app-card" id="cardKeyboard">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Mechanical Keyboard" /></div>
+                  <div class="app-card-title">Mechanical Keyboard</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$42</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #tech #setup</div>
                 </div>
-                <div class="ai-tag-row">AI: #tech #setup</div>
-              </div>
-              <div class="app-card" id="cardWatch">
-                <div class="app-card-img"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Smartwatch" /></div>
-                <div class="app-card-title">Smartwatch S7</div>
-                <div class="app-card-meta">
-                  <span class="badge-cond">Good</span>
-                  <span class="app-price">$95</span>
+                <div class="app-card" id="cardWatch">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Smartwatch" /></div>
+                  <div class="app-card-title">Smartwatch S7</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$95</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #wearable #tech</div>
                 </div>
-                <div class="ai-tag-row">AI: #wearable #tech</div>
+                <div class="app-card" id="cardSneakers">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Running Sneakers" /></div>
+                  <div class="app-card-title">Running Sneakers</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$38</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #clothes #sport</div>
+                </div>
+                <div class="app-card" id="cardBackpack">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c27ff?auto=format&fit=crop&w=400&q=80" alt="Campus Backpack" /></div>
+                  <div class="app-card-title">Campus Backpack</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$22</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #academic #travel</div>
+                </div>
+                <div class="app-card" id="cardGuitar">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80" alt="Acoustic Guitar" /></div>
+                  <div class="app-card-title">Acoustic Guitar</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Good</span>
+                    <span class="app-price">$110</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #music #wood</div>
+                </div>
+                <div class="app-card" id="cardCoffee">
+                  <div class="app-card-img"><img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=400&q=80" alt="Espresso Maker" /></div>
+                  <div class="app-card-title">Espresso Maker</div>
+                  <div class="app-card-meta">
+                    <span class="badge-cond">Normal</span>
+                    <span class="app-price">$55</span>
+                  </div>
+                  <div class="ai-tag-row">AI: #kitchen #home</div>
+                </div>
               </div>
             </div>
 
@@ -1055,12 +1160,16 @@
       </div>
     </section>
 
-    <!-- EMERGENCY MODAL OVERLAY -->
+    <!-- EMERGENCY SUB-SLIDE OVERLAY -->
     <div class="emergency-overlay" id="emergencyOverlay" onclick="closeEmergency()">
       <div class="emergency-card" onclick="event.stopPropagation()">
         <button class="emergency-close" onclick="closeEmergency()">×</button>
-        <h3 id="emTitle">Title</h3>
+        <div class="em-header">
+          <div class="em-icon-box" id="emIcon">💡</div>
+          <h3 id="emTitle">Title</h3>
+        </div>
         <p id="emBody">Body</p>
+        <div class="em-bullets" id="emBullets"></div>
       </div>
     </div>
 
@@ -1078,72 +1187,171 @@
 
     const emergencyNotes = {
       cover: {
+        icon: "🛍️",
         title: "Project Overview — Honest Commerce App",
-        body: "Honest Commerce App is a mobile and desktop platform created to help everyday consumers buy, sell, and trade quality second-hand goods safely. Instead of letting useful products sit idle at home or risking unreliable social media posts, users can monetize or exchange their items through artificial intelligence verification and live video confirmation."
+        body: "Honest Commerce App is a mobile and desktop platform created to help everyday consumers buy, sell, and trade quality second-hand goods safely. Instead of letting useful products sit idle at home or risking unreliable social media posts, users can monetize or exchange their items through artificial intelligence verification and live video confirmation.",
+        bullets: [
+          { icon: "🎯", title: "Core Goal", text: "Turn idle household goods into cash or direct trades." },
+          { icon: "🤖", title: "AI-Powered Trust", text: "Automatic quality check and smart tag generation." },
+          { icon: "📹", title: "Live Confirmation", text: "Video verification before completing any trade." }
+        ]
       },
       problem: {
+        icon: "🏠",
         title: "Why This Is a Real Economic Problem",
-        body: "Many households accumulate clothing, furniture, electronics, and domestic goods that lose value over time simply because nobody uses them. Even when these items are made with good materials and still work properly, people often lack a trustworthy place to sell or exchange them. At the same time, inflation and high retail prices make buying brand-new products difficult for many consumers."
+        body: "Many households accumulate clothing, furniture, electronics, and domestic goods that lose value over time simply because nobody uses them. Even when these items are made with good materials and still work properly, people often lack a trustworthy place to sell or exchange them. At the same time, inflation and high retail prices make buying brand-new products difficult for many consumers.",
+        bullets: [
+          { icon: "📦", title: "Idle Value", text: "Quality items lose value sitting unused in closets." },
+          { icon: "💸", title: "High Retail Cost", text: "New products are increasingly unaffordable." },
+          { icon: "❓", title: "No Reliable Space", text: "Consumers lack a trusted second-hand platform." }
+        ]
       },
       solutions: {
+        icon: "🔍",
         title: "Why Traditional Alternatives Fall Short",
-        body: "Currently, people try informal options like asking friends about stores with good prices, which has a very limited reach, or searching social media promotions, which is disorganized, time-consuming, and risky because there is no quality verification. Our mobile platform solves both issues by centralizing trustworthy listings in one dedicated space."
+        body: "Currently, people try informal options like asking friends about stores with good prices, which has a very limited reach, or searching social media promotions, which is disorganized, time-consuming, and risky because there is no quality verification. Our mobile platform solves both issues by centralizing trustworthy listings in one dedicated space.",
+        bullets: [
+          { icon: "🗣️", title: "Word of Mouth", text: "Depends on personal contacts; very small reach." },
+          { icon: "📱", title: "Social Media", text: "Disorganized, slow, and lacks quality control." },
+          { icon: "✅", title: "Dedicated App", text: "Centralized, verified, and built for safe exchanges." }
+        ]
       },
       definitive: {
+        icon: "🚀",
         title: "The Definitive Solution",
-        body: "By creating a dedicated platform focused exclusively on second-hand goods in good condition, users save time and money. They can sell unused belongings to generate extra income or trade them directly with other owners, turning household clutter into practical financial flexibility."
+        body: "By creating a dedicated platform focused exclusively on second-hand goods in good condition, users save time and money. They can sell unused belongings to generate extra income or trade them directly with other owners, turning household clutter into practical financial flexibility.",
+        bullets: [
+          { icon: "💰", title: "Extra Income", text: "Sell quality items you no longer use." },
+          { icon: "🔄", title: "Direct Swaps", text: "Trade items instead of paying full retail price." },
+          { icon: "⏱️", title: "Time Saved", text: "Find verified matches in minutes." }
+        ]
       },
       features: {
+        icon: "⚙️",
         title: "Core Features & Advantages",
-        body: "The application is designed around trust and personalization. Users create profiles, save favorite categories, and browse verified listings filtered by condition, supported by artificial intelligence tagging and flexible direct trading."
+        body: "The application is designed around trust and personalization. Users create profiles, save favorite categories, and browse verified listings filtered by condition, supported by artificial intelligence tagging and flexible direct trading.",
+        bullets: [
+          { icon: "👤", title: "Personalization", text: "Profiles and favorite categories tailor your feed." },
+          { icon: "🛡️", title: "Quality Filter", text: "Only 'Good' or 'Normal' condition items allowed." },
+          { icon: "🤝", title: "Smart Matching", text: "AI tags connect buyers and traders faster." }
+        ]
       },
       condition: {
+        icon: "🛡️",
         title: "Strict Condition Classification",
-        body: "Every uploaded product is classified strictly as 'Good' or 'Normal' condition. Severely damaged items are automatically rejected because allowing poor-quality products would quickly destroy user trust on the platform."
+        body: "Every uploaded product is classified strictly as 'Good' or 'Normal' condition. Severely damaged items are automatically rejected because allowing poor-quality products would quickly destroy user trust on the platform.",
+        bullets: [
+          { icon: "🟢", title: "Good Condition", text: "Clean, fully functional, minimal wear." },
+          { icon: "🟡", title: "Normal Condition", text: "Visible signs of use, still works properly." },
+          { icon: "🚫", title: "Rejected Items", text: "Broken or severely damaged goods are blocked." }
+        ]
       },
       ai: {
-        title: "Artificial Intelligence Verification & Auto-Tagging",
-        body: "Artificial intelligence inspects uploaded photos to confirm the item's condition and automatically generates descriptive tags. This increases visibility in search results and helps buyers or traders find exact matches much faster."
+        icon: "🤖",
+        title: "AI Verification & Auto-Tagging",
+        body: "Artificial intelligence inspects uploaded photos to confirm the item's condition and automatically generates descriptive tags. This increases visibility in search results and helps buyers or traders find exact matches much faster.",
+        bullets: [
+          { icon: "📸", title: "Photo Analysis", text: "Checks surface wear and overall item status." },
+          { icon: "🏷️", title: "Auto-Tagging", text: "Generates smart tags without manual effort." },
+          { icon: "🔎", title: "Higher Visibility", text: "Matches listings directly with interested users." }
+        ]
       },
       trading: {
+        icon: "🔄",
         title: "Flexible Trading + Price Difference",
-        body: "Users do not always need to pay full cash. When two owners want to swap items of different values, they can agree to pay or receive the price difference in money, making exchanges accessible even on a tight budget."
+        body: "Users do not always need to pay full cash. When two owners want to swap items of different values, they can agree to pay or receive the price difference in money, making exchanges accessible even on a tight budget.",
+        bullets: [
+          { icon: "⚖️", title: "Fair Valuation", text: "Compare item values transparently." },
+          { icon: "💵", title: "Cash Difference", text: "Pay or receive only the price gap." },
+          { icon: "🤝", title: "Owner Agreement", text: "Both users confirm terms before trading." }
+        ]
       },
       limitations: {
+        icon: "📋",
         title: "Platform Limitations & Trust Policies",
-        body: "To stay realistic and transparent, the project has clear limits: cross-border shipping is restricted because the platform is not responsible for lost international packages; verification depends on clear user photos; and because completed trades have a strict no-return policy, both users must hold a live video call before confirming any exchange."
+        body: "To stay realistic and transparent, the project has clear limits: cross-border shipping is restricted because the platform is not responsible for lost international packages; verification depends on clear user photos; and because completed trades have a strict no-return policy, both users must hold a live video call before confirming any exchange.",
+        bullets: [
+          { icon: "📍", title: "Regional Only", text: "No cross-border shipping due to lost packages." },
+          { icon: "📷", title: "Photo Quality", text: "Blurry photos make condition checks harder." },
+          { icon: "📹", title: "No Returns / Video", text: "Mandatory live video call before every trade." }
+        ]
       },
       possibilities: {
+        icon: "🌱",
         title: "Possibilities — Future Growth & Impact",
-        body: "Even though the platform has current limitations, it offers strong possibilities for future growth. First, we can partner with local delivery services to make regional shipping safer. Second, we can expand into new academic categories like university textbooks and specialized tools. Finally, wider adoption encourages reuse and reduces household waste in our communities."
+        body: "Even though the platform has current limitations, it offers strong possibilities for future growth. First, we can partner with local delivery services to make regional shipping safer. Second, we can expand into new academic categories like university textbooks and specialized tools. Finally, wider adoption encourages reuse and reduces household waste in our communities.",
+        bullets: [
+          { icon: "🚚", title: "Local Couriers", text: "Safer regional delivery through local partners." },
+          { icon: "🎓", title: "Academic Hub", text: "Textbooks and tools for university students." },
+          { icon: "♻️", title: "Circular Economy", text: "More reuse and less household waste." }
+        ]
       },
       poss_delivery: {
+        icon: "🚚",
         title: "Local Delivery Partnerships",
-        body: "By partnering with trusted local couriers, Honest Commerce can offer tracked, door-to-door regional shipping without exposing users to the risks of international mail."
+        body: "By partnering with trusted local couriers, Honest Commerce can offer tracked, door-to-door regional shipping without exposing users to the risks of international mail.",
+        bullets: [
+          { icon: "📦", title: "Tracked Shipping", text: "Real-time delivery status for local orders." },
+          { icon: "🛡️", title: "Lower Risk", text: "Avoids customs delays and lost parcels." },
+          { icon: "🏙️", title: "Regional Reach", text: "Connects nearby cities safely." }
+        ]
       },
       poss_sustain: {
+        icon: "♻️",
         title: "Community Sustainability",
-        body: "Extending the useful life of clothing, electronics, and furniture reduces unnecessary manufacturing demand and keeps functional items out of local landfills."
+        body: "Extending the useful life of clothing, electronics, and furniture reduces unnecessary manufacturing demand and keeps functional items out of local landfills.",
+        bullets: [
+          { icon: "🌍", title: "Less Waste", text: "Keeps working items out of landfills." },
+          { icon: "🔁", title: "Reuse Culture", text: "Normalizes buying and trading pre-owned goods." },
+          { icon: "⚡", title: "Resource Saving", text: "Reduces demand for brand-new production." }
+        ]
       },
       poss_academic: {
+        icon: "🎓",
         title: "New Academic Categories",
-        body: "University students constantly need expensive textbooks, calculators, and engineering tools for just one semester. Dedicated academic categories can connect students directly on campus."
+        body: "University students constantly need expensive textbooks, calculators, and engineering tools for just one semester. Dedicated academic categories can connect students directly on campus.",
+        bullets: [
+          { icon: "📚", title: "Textbooks", text: "Affordable semester-to-semester book swaps." },
+          { icon: "📐", title: "Lab & Tech Tools", text: "Calculators, kits, and hardware for students." },
+          { icon: "🏫", title: "Campus Trust", text: "Verified student-to-student exchanges." }
+        ]
       },
       value: {
+        icon: "✨",
         title: "Why Honest Commerce? — Turning Clutter into Opportunity",
-        body: "Honest Commerce turns clutter into opportunity in three clear ways: users earn extra money from idle items at home, free up living space while upgrading to affordable goods, and save valuable time by connecting directly with verified traders instead of visiting crowded stores or endless websites."
+        body: "Honest Commerce turns clutter into opportunity in three clear ways: users earn extra money from idle items at home, free up living space while upgrading to affordable goods, and save valuable time by connecting directly with verified traders instead of visiting crowded stores or endless websites.",
+        bullets: [
+          { icon: "💵", title: "Earn Extra Money", text: "Monetize unused clothes, furniture, and tech." },
+          { icon: "🏡", title: "Declutter & Upgrade", text: "Free space and buy quality items for less." },
+          { icon: "⏱️", title: "Save Time", text: "Skip disorganized feeds and connect directly." }
+        ]
       },
       closing: {
+        icon: "✅",
         title: "Closing Statement",
-        body: "In conclusion, Honest Commerce App is a smart, simple, and sustainable solution that makes second-hand buying, selling, and trading safer through AI verification and live video confirmation. Buy it, sell it, trade it!"
+        body: "In conclusion, Honest Commerce App is a smart, simple, and sustainable solution that makes second-hand buying, selling, and trading safer through AI verification and live video confirmation. Buy it, sell it, trade it!",
+        bullets: [
+          { icon: "🧠", title: "Smart", text: "AI condition verification and auto-tagging." },
+          { icon: "📱", title: "Simple", text: "Direct buying, selling, and flexible trading." },
+          { icon: "🌱", title: "Sustainable", text: "Extending the life of quality goods." }
+        ]
       }
     };
 
     function openEmergency(key) {
       const note = emergencyNotes[key];
       if (!note) return;
+      document.getElementById('emIcon').textContent = note.icon || '💡';
       document.getElementById('emTitle').textContent = note.title;
       document.getElementById('emBody').textContent = note.body;
+      const bulletsEl = document.getElementById('emBullets');
+      bulletsEl.innerHTML = (note.bullets || []).map(b => `
+        <div class="em-bullet-card">
+          <div class="em-bullet-icon">${b.icon}</div>
+          <div class="em-bullet-title">${b.title}</div>
+          <div class="em-bullet-text">${b.text}</div>
+        </div>
+      `).join('');
       document.getElementById('emergencyOverlay').classList.add('open');
     }
 
@@ -1196,10 +1404,12 @@
     }
 
     function resetDemoUI() {
-      document.getElementById('demoStepLabel').textContent = 'Step 1: User Login';
+      document.getElementById('demoStepLabel').textContent = 'Step 1: Secure User Login';
       document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/login';
       document.getElementById('demoLoginScreen').classList.add('active');
       document.getElementById('demoSearch').textContent = 'Search verified items...';
+      const gridWrap = document.getElementById('demoGridWrap');
+      if (gridWrap) gridWrap.scrollTop = 0;
       document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
       document.getElementById('chipAll').classList.add('active');
       document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
@@ -1236,8 +1446,8 @@
           ripple.classList.remove('animate');
           void ripple.offsetWidth;
           ripple.classList.add('animate');
-          setTimeout(() => cursor.classList.remove('clicking'), 140);
-        }, 760));
+          setTimeout(() => cursor.classList.remove('clicking'), 160);
+        }, 850));
       }
     }
 
@@ -1252,17 +1462,25 @@
         }, ms));
       };
 
-      // Step 1: Login
-      schedule(450, () => moveCursorToEl('btnLoginSubmit', true));
-      schedule(1350, () => {
+      // Step 1: Login (0s - 3.6s)
+      schedule(1200, () => moveCursorToEl('btnLoginSubmit', true));
+      schedule(2300, () => {
         document.getElementById('demoLoginScreen').classList.remove('active');
         document.getElementById('chromeUrl').textContent = 'https://app.honestcommerce.com/marketplace';
-        document.getElementById('demoStepLabel').textContent = 'Step 2: Browsing Verified Catalog';
+        document.getElementById('demoStepLabel').textContent = 'Step 2: Browsing Verified Catalog (12 Items)';
       });
 
-      // Step 2: Filter Electronics
-      schedule(2100, () => moveCursorToEl('chipTech', true));
-      schedule(2950, () => {
+      // Step 2: Browse & Scroll Catalog, then Filter Electronics (3.6s - 10.5s)
+      schedule(4200, () => {
+        const gridWrap = document.getElementById('demoGridWrap');
+        if (gridWrap) gridWrap.scrollTop = 260;
+      });
+      schedule(6400, () => {
+        const gridWrap = document.getElementById('demoGridWrap');
+        if (gridWrap) gridWrap.scrollTop = 0;
+      });
+      schedule(7600, () => moveCursorToEl('chipTech', true));
+      schedule(8600, () => {
         document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
         document.getElementById('chipTech').classList.add('active');
         document.getElementById('cardHeadphones').classList.add('selected');
@@ -1270,46 +1488,47 @@
         document.getElementById('cardWatch').classList.add('selected');
       });
 
-      // Step 3: AI Verification
-      schedule(4100, () => moveCursorToEl('btnSellItem', true));
-      schedule(4950, () => {
-        document.getElementById('demoStepLabel').textContent = 'Step 3: AI Verification & Auto-Tagging';
+      // Step 3: AI Verification & Auto-Tagging (10.5s - 18.5s)
+      schedule(10600, () => moveCursorToEl('btnSellItem', true));
+      schedule(11600, () => {
+        document.getElementById('demoStepLabel').textContent = 'Step 3: AI Condition Check & Auto-Tagging';
         document.getElementById('modalAI').classList.add('active');
       });
-      schedule(6400, () => {
+      schedule(14000, () => {
         document.getElementById('aiStatusBadge').textContent = '✓ Condition: Good';
         document.getElementById('aiCondResult').textContent = 'Good (Approved for Listing)';
         document.getElementById('aiTagsResult').textContent = '#keyboard #electronics #good-condition';
       });
-      schedule(7500, () => moveCursorToEl('btnPublishAI', true));
+      schedule(16800, () => moveCursorToEl('btnPublishAI', true));
 
-      // Step 4: Flexible Trade
-      schedule(8400, () => {
+      // Step 4: Flexible Trade + Cash Difference (18.5s - 26.5s)
+      schedule(18000, () => {
         document.getElementById('modalAI').classList.remove('active');
         document.getElementById('demoStepLabel').textContent = 'Step 4: Flexible Trading + Cash Difference';
         moveCursorToEl('cardLamp', true);
       });
-      schedule(9300, () => {
+      schedule(19100, () => {
         document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
         document.getElementById('cardLamp').classList.add('selected');
         document.getElementById('modalTrade').classList.add('active');
       });
 
-      // Step 5: Live Video Verification
-      schedule(11300, () => moveCursorToEl('btnStartVideo', true));
-      schedule(12200, () => {
+      // Step 5: Mandatory Live Video Verification (23.5s - 34s)
+      schedule(23200, () => moveCursorToEl('btnStartVideo', true));
+      schedule(24300, () => {
         document.getElementById('modalTrade').classList.remove('active');
         document.getElementById('demoStepLabel').textContent = 'Step 5: Mandatory Live Video Verification';
         document.getElementById('modalVideo').classList.add('active');
       });
 
-      schedule(14400, () => moveCursorToEl('btnConfirmTrade', true));
-      schedule(15300, () => {
+      schedule(28500, () => moveCursorToEl('btnConfirmTrade', true));
+      schedule(29600, () => {
         document.getElementById('videoStatusBadge').textContent = '✅ Trade Confirmed!';
         document.getElementById('btnConfirmTrade').textContent = '🎉 Trade Completed Safely!';
       });
 
-      schedule(17800, () => runDemoSequence());
+      // Loop cleanly every 34.5s
+      schedule(34500, () => runDemoSequence());
     }
 
     function startDemoLoop() {
